@@ -102,6 +102,32 @@
 .d-lesson .d-info{display:block;font-size:12px;color:#a9bfdc;line-height:1.6;margin:13px 0 0}
 @media(max-width:560px){.d-lesson .d-symbol-card{flex-wrap:wrap}.d-lesson .d-symbol-card .d-eq{font-size:21px}}
 
+
+/* Diode chapter: interactive teaching widgets */
+#diodeChapterView[hidden],#diodeLessonView[hidden]{display:none!important}
+.di-box{background:#172744;border:1px solid #304963;border-radius:17px;padding:21px;margin:15px 0}
+.di-box h3{margin:0 0 10px;font-size:17px;color:#e7f5ff}
+.di-muted{color:#a6bfdc;font-size:13px;line-height:1.7}
+.di-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 23px}
+.di-tabs button{background:#243550;border:1px solid #3e5976;border-radius:10px;padding:10px 13px;color:#d5e8fb;font-size:12px;font-weight:850}
+.di-tabs button.active{background:#21544e;border-color:#37dccb;color:#8dffee}
+.di-range{width:100%;accent-color:#43e5d6;cursor:pointer}
+.di-number{font-weight:900;font-size:22px;color:#6cf3dc}
+.di-choice{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.di-choice button{background:#233653;color:#dbecff;border:1px solid #49617c;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:850}
+.di-choice button.active{border-color:#45e1d3;background:#24534c;color:#92ffea}
+.di-chart{width:100%;background:#0a162c;border:1px solid #34455e;border-radius:12px}
+.di-chart text{font:12px ui-sans-serif,system-ui;fill:#b0c5dd}
+.di-draw{width:100%;max-height:220px}
+.di-legend{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0;color:#bcd0e5;font-size:12px}
+.di-flex{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.di-result{padding:12px 15px;border-radius:12px;background:#102b37;border:1px solid #356675;color:#c1fff0;font-size:13px}
+.di-status{color:#67f6d9;font-weight:900;font-size:17px}
+.di-page{max-width:1120px}
+.di-page .page-title{font-size:clamp(32px,4.6vw,55px)}
+.di-option{display:block;background:#1b2f49;border:1px solid #384d69;border-radius:11px;padding:11px;margin:8px 0;color:#e0ebfa}
+.di-option input{margin-right:10px;accent-color:#35dfca}
+@media(max-width:660px){.di-flex{grid-template-columns:1fr}.di-box{padding:15px}.di-tabs{gap:5px}.di-tabs button{padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -117,6 +143,13 @@
       <div class="lesson-stack" id="flipLessonStack">
         <button class="lesson-button active" id="jkLessonNav" type="button"><span class="lesson-dot"></span> JK Flip-Flop</button>
         <button class="lesson-button" id="dLessonNav" type="button"><span class="lesson-dot"></span> D Flip-Flop</button>
+      </div>
+      <button class="chapter-button" id="diodeChapterNav" type="button"><span class="side-icon">▷</span> Diode <span class="chapter-chevron">›</span></button>
+      <div class="lesson-stack" id="diodeLessonStack">
+        <button class="lesson-button" data-diode-lesson="0" type="button"><span class="lesson-dot"></span> Diode basics</button>
+        <button class="lesson-button" data-diode-lesson="1" type="button"><span class="lesson-dot"></span> I–V characteristic</button>
+        <button class="lesson-button" data-diode-lesson="2" type="button"><span class="lesson-dot"></span> Equivalent models</button>
+        <button class="lesson-button" data-diode-lesson="3" type="button"><span class="lesson-dot"></span> Rectification & uses</button>
       </div>
     </div>
     <button type="button" class="side-add" id="addChapter">＋ Add a chapter</button>
@@ -139,6 +172,7 @@
         </div>
         <div class="course-card"><small>Your progress</small><h2 id="progressNumber">0 of 2</h2><p>Lessons completed</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressLabel">0% complete</small></div>
       </div>
+      <div class="course-card" style="margin-top:19px"><small>Chapter 02 · 4 lessons · Source: Diode.pptx</small><h2>▷ Diode</h2><p>Understand anode and cathode, forward and reverse bias, current–voltage characteristics, equivalent models, half-wave rectification, and applications with live interactive experiments.</p><button class="course-cta" id="startDiode" type="button">Explore Diode →</button></div>
       <div id="addedOverviewChapters"></div>
     </section>
     <section class="course-page" id="chapterView" hidden>
@@ -147,6 +181,24 @@
       <div class="course-card"><small>Lesson 01 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">JK</div><div><strong>JK Flip-Flop</strong><p>Hold, Reset, Set, Toggle · Timing waveforms · Live clock</p></div><button type="button" class="course-cta" id="openJK">Open lesson →</button></div></div>
       <div class="course-card" style="margin-top:18px"><small>Lesson 02 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">D</div><div><strong>D Flip-Flop</strong><p>Data input D · Rising-edge capture · Live Q and Q̅ · Timing diagram</p></div><button type="button" class="course-cta" id="openD">Open lesson →</button></div></div>
     </section>
+
+<section class="course-page di-page" id="diodeChapterView" hidden>
+<p class="intro-kicker">Chapter 02 · Semiconductor devices</p>
+<h1 class="page-title">Diode</h1>
+<p class="page-subtitle">Learn from your uploaded <b>Diode.pptx</b> through animations, experiments and small challenges. A diode conducts mainly in one direction and blocks in the other.</p>
+<div class="di-box"><h3>Chapter map</h3><p class="di-muted">Follow the lessons in order, or pick a topic to explore.</p>
+<div id="diodeLessonCards"></div></div>
+</section>
+<section class="course-page di-page" id="diodeLessonView" hidden>
+ <div class="lesson-toolbar"><span class="lesson-kicker" id="diodeKicker">CHAPTER 02 · LESSON 01</span><button id="diodeComplete" class="complete-button" type="button">✓ Mark lesson complete</button></div>
+ <p class="intro-kicker">Electronic components · Animated lesson</p>
+ <h1 class="page-title" id="diodeTitle">Diode basics</h1>
+ <p class="page-subtitle" id="diodeSubtitle"></p>
+ <div id="diodeLessonTabs" class="di-tabs"></div>
+ <div id="diodeContent"></div>
+ <div class="di-box"><div style="display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap"><div><h3>Check your understanding</h3><p id="diodeQuestion" class="di-muted"></p></div><span class="tag">QUICK QUIZ</span></div><div id="diodeOptions"></div><p class="di-muted" id="diodeFeedback" aria-live="polite"></p></div>
+ <div style="display:flex;justify-content:space-between;gap:12px"><button id="diodePrevious" class="btn-secondary" type="button">← Previous</button><button id="diodeNext" class="btn-primary" type="button">Next lesson →</button></div>
+</section>
     <section class="course-page" id="customChapterView" hidden><p class="intro-kicker">Chapter</p><h1 class="page-title" id="customChapterTitle"></h1><p class="page-subtitle">Your own chapter in Electronics.</p><div class="course-card" id="customChapterContent"></div></section>
 
 
@@ -459,15 +511,15 @@
   'use strict';
   const $=s=>document.getElementById(s);
   const storageKey='electronics_academy_v1';
-  const fallback={completed:false,dCompleted:false,chapters:[]};
+  const fallback={completed:false,dCompleted:false,diodeCompleted:[false,false,false,false],chapters:[]};
   let state=fallback;
-  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object')state={completed:!!saved.completed,dCompleted:!!saved.dCompleted,chapters:Array.isArray(saved.chapters)?saved.chapters.filter(c=>c&&typeof c.title==='string').slice(0,40):[]};}catch(e){}
+  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object')state={completed:!!saved.completed,dCompleted:!!saved.dCompleted,diodeCompleted:Array.isArray(saved.diodeCompleted)?[0,1,2,3].map(i=>!!saved.diodeCompleted[i]):[false,false,false,false],chapters:Array.isArray(saved.chapters)?saved.chapters.filter(c=>c&&typeof c.title==='string').slice(0,40):[]};}catch(e){}
   const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}};
   const clean=s=>String(s||'').trim().slice(0,65);
-  const views=['overviewView','chapterView','customChapterView','jkLessonView','dLessonView'];
+  const views=['overviewView','chapterView','customChapterView','jkLessonView','dLessonView','diodeChapterView','diodeLessonView'];
   let selected='jk';
   const closeMenu=()=>{$('courseSidebar').classList.remove('open')};
-  const progress=()=>{const n=Number(state.completed)+Number(state.dCompleted),pct=Math.round(n/2*100);$('progressNumber').textContent=n+' of 2';$('progressFill').style.width=pct+'%';$('progressLabel').textContent=pct+'% complete';$('completeLesson').textContent=state.completed?'✓ Lesson completed':'✓ Mark lesson complete';$('completeLesson').classList.toggle('done',state.completed);$('dCompleteLesson').textContent=state.dCompleted?'✓ Lesson completed':'✓ Mark lesson complete';$('dCompleteLesson').classList.toggle('done',state.dCompleted) };
+  const progress=()=>{const n=Number(state.completed)+Number(state.dCompleted)+state.diodeCompleted.filter(Boolean).length,pct=Math.round(n/6*100);$('progressNumber').textContent=n+' of 6';$('progressFill').style.width=pct+'%';$('progressLabel').textContent=pct+'% complete';$('completeLesson').textContent=state.completed?'✓ Lesson completed':'✓ Mark lesson complete';$('completeLesson').classList.toggle('done',state.completed);$('dCompleteLesson').textContent=state.dCompleted?'✓ Lesson completed':'✓ Mark lesson complete';$('dCompleteLesson').classList.toggle('done',state.dCompleted) };
   const crumbs=(parts)=>{
     const b=$('breadcrumbs');b.replaceChildren();
     const make=(text,route)=>{const node=document.createElement(route?'a':'b');node.textContent=text;if(route){node.href='#'+route;node.addEventListener('click',e=>{e.preventDefault();show(route)})}return node};
@@ -475,7 +527,7 @@
     for(let i=0;i<parts.length;i++){const sp=document.createElement('span');sp.className='crumb-separator';sp.textContent='/';b.append(sp);b.append(make(parts[i][0],parts[i][1]));}
   };
   function show(route){
-    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='jk'&&actual!=='d'&&!actual.startsWith('custom-')) actual='jk';
+    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
     if(actual.startsWith('custom-')&&!state.chapters.some(c=>c.id===actual.slice(7)))actual='overview';
     selected=actual;
     for(const id of views)$(id).hidden=true;
@@ -483,11 +535,15 @@
     $('flipFlopsNav').classList.toggle('active',actual==='flipflops');
     $('jkLessonNav').classList.toggle('active',actual==='jk');
     $('dLessonNav').classList.toggle('active',actual==='d');
+    $('diodeChapterNav').classList.toggle('active',actual==='diode');
+    document.querySelectorAll('[data-diode-lesson]').forEach(b=>b.classList.toggle('active',actual==='diode-'+b.dataset.diodeLesson));
     document.querySelectorAll('[data-custom-id]').forEach(n=>n.classList.toggle('active',actual==='custom-'+n.dataset.customId));
     if(actual==='overview'){$('overviewView').hidden=false;crumbs([]);}
     else if(actual==='flipflops'){$('chapterView').hidden=false;crumbs([['Flip-Flops',null]]);}
     else if(actual==='jk'){$('jkLessonView').hidden=false;crumbs([['Flip-Flops','flipflops'],['JK Flip-Flop',null]]);}
     else if(actual==='d'){$('dLessonView').hidden=false;crumbs([['Flip-Flops','flipflops'],['D Flip-Flop',null]]);}
+    else if(actual==='diode'){$('diodeChapterView').hidden=false;crumbs([['Diode',null]]);}
+    else if(/^diode-[0-3]$/.test(actual)){$('diodeLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsDiodeLesson?.(i);crumbs([['Diode','diode'],[['Diode basics','I–V characteristic','Equivalent models','Rectification & uses'][i],null]]);}
     else {const id=actual.slice(7);const c=state.chapters.find(x=>x.id===id);if(c){
       $('customChapterView').hidden=false;$('customChapterTitle').textContent=c.title;
       const box=$('customChapterContent');box.replaceChildren();
@@ -524,10 +580,15 @@
   };
   $('jkLessonNav').onclick=()=>show('jk');
   $('dLessonNav').onclick=()=>show('d');
+  $('diodeChapterNav').onclick=()=>show('diode');
+  $('startDiode').onclick=()=>show('diode');
+  document.querySelectorAll('[data-diode-lesson]').forEach(b=>b.onclick=()=>show('diode-'+b.dataset.diodeLesson));
+  window.electronicsDiodeNavigate=show;
   $('startChapter').onclick=()=>show('flipflops');$('openJK').onclick=()=>show('jk');$('openD').onclick=()=>show('d');
   $('mobileMenu').onclick=()=>{$('courseSidebar').classList.toggle('open')};
   $('completeLesson').onclick=()=>{state.completed=!state.completed;save();progress()};
   $('dCompleteLesson').onclick=()=>{state.dCompleted=!state.dCompleted;save();progress()};
+  window.electronicsDiodeProgress={get:()=>state.diodeCompleted,set:(i,v)=>{state.diodeCompleted[i]=v;save();progress()}};
   window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
   renderCustom();progress();show(location.hash.slice(1)||'jk');
 })();
@@ -626,5 +687,185 @@
 })();
 </script>
 
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const titles=['Diode basics','I–V characteristic','Equivalent models','Rectification & uses'];
+const subtitles=[
+ 'Meet the anode (A) and cathode (K), and explore forward and reverse bias.',
+ 'Move the applied voltage and watch how diode current changes. Study conduction, blocking and reverse breakdown.',
+ 'Compare an ideal diode, a threshold-voltage diode and a threshold-plus-resistance diode.',
+ 'Turn an AC sine wave into a half-wave output. Explore voltage recovery, surge protection, LEDs and logic gates.'
+];
+const quizzes=[
+ {q:'Which terminal usually has the stripe on a physical diode?',a:['Anode (A)','Cathode (K)','Either terminal'],ok:1,why:'The stripe marks the cathode (K).'},
+ {q:'What happens when a diode is reverse biased below breakdown?',a:['Very large forward current','It blocks, apart from tiny leakage','The cathode becomes the anode'],ok:1,why:'Reverse bias is the blocking region; real diodes may have small leakage.'},
+ {q:'Which model includes both a threshold voltage and a forward resistance?',a:['Ideal model','Threshold-only model','Threshold + resistance model'],ok:2,why:'It uses V_D = V₀ + r_D I_D when conducting.'},
+ {q:'For an ideal half-wave rectifier, what is the output during negative AC half-cycles?',a:['0 V','A larger negative sine wave','Always +5 V'],ok:0,why:'In the negative half-cycle the diode blocks, so the output is zero.'}
+];
+const state={lesson:0,voltage:.8,type:'silicon',model:1,resistance:100,vs:3,peak:5,diodeDrop:0};
+const btn=(label,fn,active=false)=>{const b=document.createElement('button');b.textContent=label;b.className=active?'active':'';b.onclick=fn;return b;};
+function svg(tag,attrs,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs||{}))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
+function diodeShape(on,reverse=false){
+ const wrap=document.createElement('div');wrap.className='di-box';wrap.innerHTML='<h3>Physical diode and circuit symbol</h3><p class="di-muted">The band marks the cathode (K). Conventional forward current flows from anode to cathode.</p>';
+ const img=svg('svg',{viewBox:'0 0 680 180',class:'di-draw',role:'img','aria-label':'Diode physical package and schematic symbol'});
+ img.append(svg('line',{x1:55,y1:82,x2:625,y2:82,stroke:'#8195b9','stroke-width':6}));
+ img.append(svg('polygon',{points:'254,42 254,122 341,82',fill:on?'#46e5d3':'#667a9d',stroke:'#cde5f6','stroke-width':3}));
+ img.append(svg('line',{x1:343,y1:38,x2:343,y2:126,stroke:'#e4edff','stroke-width':8}));
+ img.append(svg('text',{x:112,y:51,fill:'#bfeaff','font-size':20,'font-weight':800},'A  Anode'));
+ img.append(svg('text',{x:398,y:51,fill:'#bfeaff','font-size':20,'font-weight':800},'K  Cathode'));
+ img.append(svg('rect',{x:238,y:137,width:114,height:24,rx:6,fill:'#293d5a',stroke:'#d5ddec'}));
+ img.append(svg('rect',{x:324,y:137,width:14,height:24,fill:'#f0f5fb'}));
+ img.append(svg('text',{x:363,y:154,fill:'#bdcce1','font-size':15},'cathode stripe'));
+ if(on){img.append(svg('text',{x:415,y:110,fill:'#67ffe5','font-size':16,'font-weight':800},'I →'))}
+ wrap.append(img);
+ return wrap;
+}
+function renderQuiz(i){
+ $('diodeQuestion').textContent=quizzes[i].q;
+ $('diodeOptions').replaceChildren();$('diodeFeedback').textContent='';
+ quizzes[i].a.forEach((ans,n)=>{$('diodeOptions').append(btn(ans,()=>{
+  $('diodeFeedback').textContent=(n===quizzes[i].ok?'✓ Correct. ':'Try again. ')+quizzes[i].why;
+  $('diodeFeedback').style.color=n===quizzes[i].ok?'#70f6d6':'#ffd37b';
+ }))});
+}
+function box(title){const b=document.createElement('div');b.className='di-box';const h=document.createElement('h3');h.textContent=title;b.append(h);return b;}
+function renderBasics(){
+ const host=$('diodeContent');host.append(diodeShape(state.voltage>=0.7));
+ const c=box('Bias experiment · Change V_A − V_K');
+ const row=document.createElement('div');row.className='di-flex';
+ const control=document.createElement('div');control.innerHTML='<p class="di-muted">Voltage across the diode (V_A − V_K)</p>';
+ const range=document.createElement('input');range.className='di-range';range.type='range';range.min=-5;range.max=5;range.step=.1;range.value=state.voltage;
+ const output=document.createElement('div');output.className='di-number';
+ const desc=document.createElement('div');desc.className='di-result';
+ function paint(){
+  output.textContent=Number(state.voltage).toFixed(1)+' V';
+  const v=state.voltage;
+  desc.innerHTML=v<0?'<b>REVERSE BIAS · BLOCKED</b><p>With A at a lower potential than K, reverse current is negligible (before breakdown).</p>':v<.7?'<b>LOW FORWARD VOLTAGE</b><p>The diode is forward biased, but this simplified silicon threshold model predicts negligible current below 0.7 V.</p>':'<b>FORWARD CONDUCTION</b><p>The diode conducts. In a real circuit the current is limited by the source and series resistance.</p>';
+ }
+ range.oninput=()=>{state.voltage=+range.value;paint()};
+ control.append(range,output);row.append(control,desc);c.append(row);paint();host.append(c);
+ const note=box('Remember');note.innerHTML+='<p class="di-muted"><b>Definition:</b> A diode is a nonlinear, passive two-terminal component. It conducts mainly in the forward direction and blocks in reverse bias. In the slides, the silicon threshold is approximately 0.6 V and germanium approximately 0.2 V; actual values depend on current and device.</p>';host.append(note);
+}
+function renderIV(){
+ const host=$('diodeContent'),c=box('Current–voltage (I–V) curve');
+ const controls=document.createElement('div');controls.className='di-choice';
+ const out=document.createElement('div');out.className='di-result';
+ const graph=svg('svg',{viewBox:'0 0 680 310',class:'di-chart',role:'img','aria-label':'Illustrative diode current voltage curve and adjustable voltage'});
+ const vr=document.createElement('input');vr.className='di-range';vr.type='range';vr.min=-6;vr.max=1.2;vr.step=.05;vr.value=state.voltage;
+ const value=document.createElement('p');value.className='di-muted';
+ function current(v){const threshold=state.type==='silicon'?.6:.2;return v<0?0:Math.max(0,(Math.exp(Math.min(4,(v-threshold)*7))-1)*.7)}
+ function redraw(){
+  graph.replaceChildren();
+  const x=v=>75+(v+6)/7.2*550,y=i=>264-Math.min(210,Math.max(0,i)*18);
+  graph.append(svg('line',{x1:75,y1:264,x2:645,y2:264,stroke:'#637c9b','stroke-width':2}));
+  graph.append(svg('line',{x1:x(0),y1:275,x2:x(0),y2:27,stroke:'#637c9b','stroke-width':2}));
+  graph.append(svg('text',{x:568,y:286},'V_D (V)'));
+  graph.append(svg('text',{x:94,y:24},'I_D (illustrative)'));
+  graph.append(svg('text',{x:x(0)+6,y:280},'0'));
+  let d='';for(let n=0;n<=240;n++){const v=-6+n*.03;d+=(n?'L':'M')+x(v).toFixed(2)+' '+y(current(v)).toFixed(2)+' '}
+  graph.append(svg('path',{d,stroke:'#53e8d4','stroke-width':4,fill:'none'}));
+  const v=+state.voltage;graph.append(svg('line',{x1:x(v),y1:35,x2:x(v),y2:264,stroke:'#aa91ff','stroke-width':2,'stroke-dasharray':'5 5'}));
+  graph.append(svg('circle',{cx:x(v),cy:y(current(v)),r:7,fill:'#ffc978',stroke:'#fff','stroke-width':2}));
+  const threshold=state.type==='silicon'?.6:.2;
+  graph.append(svg('text',{x:x(threshold),y:295,'text-anchor':'middle',fill:'#fff'},'V₀ ≈ '+threshold+' V'));
+  value.textContent='V_D = '+v.toFixed(2)+' V • '+state.type+' • illustrative I_D = '+current(v).toFixed(2)+' a.u.';
+  out.textContent=v<0?'Reverse blocking region (ignoring small leakage).':v<threshold?'Low forward current, near the knee.':'Forward conduction above the approximate threshold.';
+ }
+ for(const type of ['silicon','germanium'])controls.append(btn(type==='silicon'?'Silicon ~0.6 V':'Germanium ~0.2 V',()=>{state.type=type;render(1)},state.type===type));
+ vr.oninput=()=>{state.voltage=+vr.value;redraw()};
+ c.append(controls,graph,vr,value,out);host.append(c);redraw();
+ const note=box('Reverse breakdown');note.innerHTML+='<p class="di-muted">At sufficiently high reverse voltage, a diode can enter <b>breakdown</b> and its reverse current rises sharply. The approximate graph above focuses on forward conduction; its negative-voltage segment omits leakage and breakdown and is <b>not to scale</b>. Avoid connecting a diode directly to a source without current limiting.</p>';host.append(note);
+}
+function renderModels(){
+ const host=$('diodeContent'),c=box('Compare equivalent diode models');
+ const choices=document.createElement('div');choices.className='di-choice';
+ const modelNames=['Ideal diode','Threshold voltage','Threshold + resistance'];
+ for(let i=0;i<3;i++)choices.append(btn(modelNames[i],()=>{state.model=i;render(2)},state.model===i));
+ c.append(choices);
+ const range=document.createElement('input');range.className='di-range';range.type='range';range.min=0;range.max=8;range.step=.1;range.value=state.vs;
+ const caption=document.createElement('p');caption.className='di-muted';
+ const results=document.createElement('div');results.className='di-result';
+ const chart=svg('svg',{viewBox:'0 0 680 270',class:'di-chart'});
+ const explain=document.createElement('p');explain.className='di-muted';
+ function paint(){
+  const vs=state.vs,v0=state.model===0?0:.7,rd=state.model===2?50:0,load=1000;
+  const I=Math.max(0,(vs-v0)/(load+rd))*1000,vD=I>0?v0+I/1000*rd:vs;
+  caption.textContent='Applied DC voltage: '+vs.toFixed(1)+' V  •  Load: 1 kΩ  •  V₀: '+v0.toFixed(1)+' V  •  r_D: '+rd+' Ω';
+  results.textContent='Current I = '+I.toFixed(2)+' mA  |  Diode voltage V_D = '+vD.toFixed(2)+' V  |  Load voltage = '+(I).toFixed(2)+' V';
+  explain.textContent=['Ideal model: V_D = 0 when conducting; I = 0 when blocked.','Threshold model: V_D ≈ V₀ when conducting; I = 0 below the threshold.','Threshold + resistance: V_D = V₀ + r_D · I_D when conducting; below threshold I_D = 0.'][state.model];
+  chart.replaceChildren();
+  chart.append(svg('line',{x1:72,y1:225,x2:640,y2:225,stroke:'#7892ad','stroke-width':2}));
+  chart.append(svg('line',{x1:72,y1:225,x2:72,y2:24,stroke:'#7892ad','stroke-width':2}));
+  chart.append(svg('text',{x:505,y:247},'V_D (V)'));
+  chart.append(svg('text',{x:82,y:24},'I_D (mA)'));
+  const xx=v=>72+v/2*530,yy=i=>225-Math.min(180,i*27);
+  let p='';for(let n=0;n<=140;n++){const v=n/70,Ic=state.model===2?Math.max(0,(v-v0)/.05)*1:Math.max(0,(v-v0)*300);p+=(n?' L':'M')+xx(v).toFixed(1)+' '+yy(Ic).toFixed(1);}
+  chart.append(svg('path',{d:p,stroke:'#46e8d1','stroke-width':4,fill:'none'}));
+  chart.append(svg('text',{x:xx(v0),y:252,'text-anchor':'middle'},'V₀='+v0.toFixed(1)));
+ }
+ range.oninput=()=>{state.vs=+range.value;paint()};
+ c.append(range,caption,results,chart,explain);host.append(c);paint();
+ const n=box('Circuit assumption');n.innerHTML+='<p class="di-muted">The demo uses a <b>DC source, one diode and a 1 kΩ series resistor</b>. It compares the simplified models presented in your slides (pages 6–10), not a full semiconductor physics simulation. The threshold is set to 0.7 V for this example.</p>';host.append(n);
+}
+function renderRectifier(){
+ const host=$('diodeContent'),c=box('Half-wave rectifier · Live waveforms');
+ const controls=document.createElement('div');controls.className='di-choice';
+ for(const n of [0,.7])controls.append(btn(n===0?'Ideal diode':'0.7 V drop',()=>{state.diodeDrop=n;render(3)},state.diodeDrop===n));
+ c.append(controls);
+ const input=document.createElement('input');input.type='range';input.className='di-range';input.min=1;input.max=10;input.step=.5;input.value=state.peak;
+ const label=document.createElement('p');label.className='di-muted';
+ const plot=svg('svg',{viewBox:'0 0 700 320',class:'di-chart',role:'img','aria-label':'Input sinusoidal AC waveform and half-wave rectified output'});
+ function redraw(){
+  plot.replaceChildren();plot.append(svg('line',{x1:45,y1:165,x2:674,y2:165,stroke:'#506c8f','stroke-width':2}));
+  plot.append(svg('text',{x:50,y:26},'V(t)'));
+  const peak=state.peak,ptsIn=[],ptsOut=[];
+  for(let i=0;i<=450;i++){const t=i/450*4*Math.PI,x=45+i/450*625,yIn=165-Math.sin(t)*peak*11,yOut=165-Math.max(0,peak*Math.sin(t)-state.diodeDrop)*11;ptsIn.push([x,yIn]);ptsOut.push([x,yOut]);}
+  for(const [arr,color] of [[ptsIn,'#b9a5ff'],[ptsOut,'#46e8d1']]){
+   plot.append(svg('path',{d:arr.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' '),stroke:color,'stroke-width':3.5,fill:'none'}));
+  }
+  label.textContent='Input peak V_M = '+peak.toFixed(1)+' V  |  Diode drop = '+state.diodeDrop.toFixed(1)+' V  |  Approx. output peak = '+Math.max(0,peak-state.diodeDrop).toFixed(1)+' V';
+ }
+ input.oninput=()=>{state.peak=+input.value;redraw()};
+ const legend=document.createElement('div');legend.className='di-legend';legend.innerHTML='<span style="color:#b9a5ff">● Input sine wave</span><span style="color:#46e8d1">● Output after diode</span>';
+ c.append(input,label,plot,legend);host.append(c);redraw();
+ const e=box('How rectification works');e.innerHTML+='<p class="di-muted"><b>Positive half-cycle:</b> the diode conducts, so an ideal diode gives u(t) = v(t). <b>Negative half-cycle:</b> the diode blocks, so u(t) = 0. With the simplified 0.7 V drop, positive output is max(0, v(t) − 0.7 V). This is a half-wave rectifier.</p>';host.append(e);
+ const a=box('Other applications from the slides');a.innerHTML+='<p class="di-muted"><b>Voltage recovery:</b> diodes steer or recover a voltage. <b>Surge protection:</b> suitable diodes can clamp transients. <b>LED:</b> a light-emitting diode produces light under forward bias. <b>Logic gates:</b> combinations of diodes can implement simple diode logic. In every practical circuit, choose components and current limits appropriate to the application.</p>';host.append(a);
+}
+function render(i){
+ state.lesson=i;
+ $('diodeKicker').textContent='CHAPTER 02 / LESSON 0'+(i+1);
+ $('diodeTitle').textContent=titles[i];$('diodeSubtitle').textContent=subtitles[i];
+ const tabs=$('diodeLessonTabs');tabs.replaceChildren();
+ titles.forEach((name,n)=>tabs.append(btn((n+1)+'. '+name,()=>window.electronicsDiodeNavigate('diode-'+n),i===n)));
+ const host=$('diodeContent');host.replaceChildren();
+ [renderBasics,renderIV,renderModels,renderRectifier][i]();
+ renderQuiz(i);
+ const done=window.electronicsDiodeProgress?.get()?.[i]||false;
+ $('diodeComplete').textContent=done?'✓ Lesson completed':'✓ Mark lesson complete';$('diodeComplete').classList.toggle('done',done);
+ $('diodePrevious').disabled=i===0;
+ $('diodeNext').textContent=i===3?'Back to chapter →':'Next lesson →';
+}
+$('diodePrevious').onclick=()=>window.electronicsDiodeNavigate('diode-'+Math.max(0,state.lesson-1));
+$('diodeNext').onclick=()=>window.electronicsDiodeNavigate(state.lesson===3?'diode':'diode-'+(state.lesson+1));
+$('diodeComplete').onclick=()=>{
+ const api=window.electronicsDiodeProgress;
+ if(!api)return;
+ api.set(state.lesson,!api.get()[state.lesson]);render(state.lesson);
+};
+const cards=$('diodeLessonCards');
+titles.forEach((name,i)=>{
+ const card=document.createElement('div');card.className='chapter-lesson-card';
+ const badge=document.createElement('div');badge.className='chapter-symbol';badge.textContent=['A/K','I/V','V₀','AC'][i];
+ const info=document.createElement('div');const heading=document.createElement('strong');heading.textContent='Lesson 0'+(i+1)+' — '+name;
+ const p=document.createElement('p');p.textContent=subtitles[i];info.append(heading,p);
+ const open=btn('Open lesson →',()=>window.electronicsDiodeNavigate('diode-'+i));open.className='course-cta';
+ card.append(badge,info,open);cards.append(card);
+});
+window.electronicsDiodeLesson=render;
+})();
+</script>
 </body>
 </html>
