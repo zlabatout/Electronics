@@ -223,6 +223,16 @@
 .part-arrow[aria-expanded=false]{transform:rotate(-90deg)}
 .part-content{padding-left:7px;border-left:2px solid #355e76;margin-left:8px}
 .part-content[hidden]{display:none!important}
+
+#counterView[hidden],#registerView[hidden]{display:none!important}
+.seq-card{border:1px solid #35536d;border-radius:15px;background:#172843;padding:18px;margin:15px 0}
+.seq-card p{font-size:13px;color:#b5cee8;line-height:1.7}
+.seq-controls{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+.seq-controls button{background:#263a54;border:1px solid #4b6482;border-radius:9px;color:#e0efff;font-weight:800;padding:10px 12px;cursor:pointer;touch-action:manipulation}
+.seq-controls button.active{background:#20584d;border-color:#4ce5cf;color:#9effeb}
+.seq-bitbank{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.seq-bitbank div{min-width:55px;background:#263d57;color:#83f9e8;border-radius:10px;padding:10px 14px;text-align:center;font:900 27px ui-monospace,monospace}
+.seq-output{font:900 clamp(22px,4vw,34px) ui-monospace,monospace;color:#7ef7df;margin:12px 0}
 </style>
 </head>
 <body>
@@ -263,7 +273,7 @@
       <div class="chapter-heading"><button class="chapter-button" id="sequentialNav" type="button"><span class="side-icon">◈</span> Sequential Logic</button><button class="chapter-expand" type="button" data-stack="flipLessonStack" aria-label="Expand or collapse Sequential Logic" aria-controls="flipLessonStack" aria-expanded="false"><span class="chapter-chevron">›</span></button></div>
       <div class="lesson-stack" id="flipLessonStack" hidden>
         <button class="lesson-button active" id="jkLessonNav" type="button"><span class="lesson-dot"></span> JK Flip-Flop</button>
-        <button class="lesson-button" id="dLessonNav" type="button"><span class="lesson-dot"></span> D Flip-Flop</button>
+        <button class="lesson-button" id="dLessonNav" type="button"><span class="lesson-dot"></span> D Flip-Flop</button><button class="lesson-button" id="counterNav" type="button"><span class="lesson-dot"></span> Synchronous Counters</button><button class="lesson-button" id="registerNav" type="button"><span class="lesson-dot"></span> Registers</button>
       </div>
       </div><div class="part-heading"><button id="analogPartName" class="part-label" type="button">ANALOG ELECTRONICS</button><button class="part-arrow" type="button" data-part="analogPart" aria-expanded="true">⌄</button></div><div id="analogPart" class="part-content">
       <div class="chapter-heading"><button class="chapter-button" id="diodeChapterNav" type="button"><span class="side-icon">▷</span> Diode</button><button class="chapter-expand" type="button" data-stack="diodeLessonStack" aria-label="Expand or collapse Diode" aria-controls="diodeLessonStack" aria-expanded="false"><span class="chapter-chevron">›</span></button></div>
@@ -290,7 +300,7 @@
       <div class="course-card featured-card" style="margin-bottom:20px"><small>Chapter 01 · 6 interactive lessons · Based on Conversion_bases (Parts 1 &amp; 2)</small><h2>₁₀ Conversion Between Bases &amp; Number Representation</h2><p>Binary, decimal, octal and hexadecimal; positional weights; conversions; BCD and Gray code; binary addition; signed representations; and overflow.</p><button class="course-cta" id="startBases" type="button">Start Chapter 1 →</button></div>
       <div class="page-grid">
         <div class="course-card featured-card">
-          <small>Chapter 04 · Sequential Logic</small><h2>◈ Sequential Logic</h2><p>Discover how digital circuits remember a bit. Explore the JK flip-flop and the D (data) flip-flop using animated, interactive simulations.</p>
+          <small>Chapter 04 · 4 lessons</small><h2>◈ Sequential Logic</h2><p>Discover how digital circuits remember a bit. Explore the JK flip-flop and the D (data) flip-flop using animated, interactive simulations.</p>
           <button class="course-cta" id="startChapter" type="button">Explore Sequential Logic →</button>
         </div>
         <div class="course-card"><small>Your progress</small><h2 id="progressNumber">0 of 23</h2><p>Lessons completed</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressLabel">0% complete</small></div>
@@ -359,9 +369,13 @@
       <p class="page-subtitle">Flip-flops are circuits that can remember one bit. Explore what determines their state and when that state changes.</p>
       <div class="course-card"><small>Lesson 01 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">JK</div><div><strong>JK Flip-Flop</strong><p>Hold, Reset, Set, Toggle · Timing waveforms · Live clock</p></div><button type="button" class="course-cta" id="openJK">Open lesson →</button></div></div>
       <div class="course-card" style="margin-top:18px"><small>Lesson 02 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">D</div><div><strong>D Flip-Flop</strong><p>Data input D · Rising-edge capture · Live Q and Q̅ · Timing diagram</p></div><button type="button" class="course-cta" id="openD">Open lesson →</button></div></div>
+<div class="course-card" style="margin-top:18px"><small>Lesson 03 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">MOD</div><div><strong>Synchronous Counters</strong><p>Modulo cycles · Shared clock · JK toggle conditions</p></div><button class="course-cta" type="button" id="openCounter">Open lesson →</button></div></div>
+<div class="course-card" style="margin-top:18px"><small>Lesson 04 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">REG</div><div><strong>Registers</strong><p>Parallel storage · Serial shift · Rotation</p></div><button class="course-cta" type="button" id="openRegister">Open lesson →</button></div></div>
     </section>
 
-<section class="course-page di-page" id="diodeChapterView" hidden>
+
+<section class="course-page" id="counterView" hidden><div class="lesson-toolbar"><span class="lesson-kicker">CHAPTER 04 · LESSON 03</span></div><h1 class="page-title">Synchronous Counters</h1><p class="page-subtitle">Learn how multiple JK flip-flops count modulo M. In a synchronous counter, all flip-flops use the same clock.</p><div class="seq-card"><h3>Modulo counter lab</h3><p>Pulse the clock and watch the binary state change. A modulo M counter visits states 0 through M − 1, then wraps around.</p><div id="seqCounterMods" class="seq-controls"></div><div id="seqCounterBits" class="seq-bitbank"></div><div id="seqCounterResult" class="seq-output"></div><div class="seq-controls"><button id="seqCounterClock">↑ CLOCK PULSE</button><button id="seqCounterReset">↺ Reset</button></div><p id="seqCounterNote"></p></div><div class="seq-card"><h3>3-bit JK synchronous up-counter (modulo 8)</h3><p>The clock is shared by all three flip-flops. <b>J₀ = K₀ = 1</b>, <b>J₁ = K₁ = Q₀</b>, <b>J₂ = K₂ = Q₁·Q₀</b>. This is different from ripple counters, where flip-flops are clocked successively and introduce propagation delays.</p></div></section>
+<section class="course-page" id="registerView" hidden><div class="lesson-toolbar"><span class="lesson-kicker">CHAPTER 04 · LESSON 04</span></div><h1 class="page-title">Registers &amp; Shifts</h1><p class="page-subtitle">A four-bit register contains four one-bit memory elements. Learn parallel loading, serial shifting, and circular rotation.</p><div class="seq-card"><h3>4-bit register simulator</h3><div id="seqRegisterModes" class="seq-controls"></div><div id="seqRegisterBits" class="seq-bitbank"></div><div id="seqRegisterResult" class="seq-output"></div><div class="seq-controls"><button id="seqSerial">Serial input = 1</button><button id="seqRegClock">↑ CLOCK PULSE</button><button id="seqRegReset">↺ Reset</button></div><p id="seqRegisterNote"></p></div><div class="seq-card"><h3>Common register types</h3><p><b>PIPO</b>: parallel in, parallel out. <b>SIPO</b>: serial in, parallel out. <b>PISO</b>: parallel in, serial out. <b>SISO</b>: serial in, serial out. Shifting discards a bit; rotation circulates it to the other end.</p></div></section><section class="course-page di-page" id="diodeChapterView" hidden>
 <p class="intro-kicker">Chapter 05 · Semiconductor devices</p>
 <h1 class="page-title">Diode</h1>
 <p class="page-subtitle">Learn from your uploaded <b>Diode.pptx</b> through animations, experiments and small challenges. A diode conducts mainly in one direction and blocks in the other.</p>
@@ -695,7 +709,7 @@
   try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object')state={completed:!!saved.completed,dCompleted:!!saved.dCompleted,diodeCompleted:Array.isArray(saved.diodeCompleted)?[0,1,2,3].map(i=>!!saved.diodeCompleted[i]):[false,false,false,false],basesCompleted:Array.isArray(saved.basesCompleted)?[0,1,2,3,4,5].map(i=>!!saved.basesCompleted[i]):[false,false,false,false,false,false],booleanCompleted:Array.isArray(saved.booleanCompleted)?[0,1,2,3,4].map(i=>!!saved.booleanCompleted[i]):[false,false,false,false,false],combiCompleted:Array.isArray(saved.combiCompleted)?[0,1,2,3,4,5].map(i=>!!saved.combiCompleted[i]):[false,false,false,false,false,false],chapters:Array.isArray(saved.chapters)?saved.chapters.filter(c=>c&&typeof c.title==='string').slice(0,40):[]};}catch(e){}
   const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}};
   const clean=s=>String(s||'').trim().slice(0,65);
-  const views=['overviewView','chapterView','customChapterView','jkLessonView','dLessonView','diodeChapterView','diodeLessonView','basesChapterView','basesLessonView','booleanChapterView','booleanLessonView','combiChapterView','combiLessonView'];
+  const views=['overviewView','chapterView','customChapterView','jkLessonView','dLessonView','diodeChapterView','diodeLessonView','basesChapterView','basesLessonView','booleanChapterView','booleanLessonView','combiChapterView','combiLessonView','counterView','registerView'];
   let selected='jk';
   const closeMenu=()=>{$('courseSidebar').classList.remove('open')};
   const progress=()=>{const n=Number(state.completed)+Number(state.dCompleted)+state.diodeCompleted.filter(Boolean).length+state.basesCompleted.filter(Boolean).length+state.booleanCompleted.filter(Boolean).length+state.combiCompleted.filter(Boolean).length,pct=Math.round(n/23*100);$('progressNumber').textContent=n+' of 23';$('progressFill').style.width=pct+'%';$('progressLabel').textContent=pct+'% complete';$('completeLesson').textContent=state.completed?'✓ Lesson completed':'✓ Mark lesson complete';$('completeLesson').classList.toggle('done',state.completed);$('dCompleteLesson').textContent=state.dCompleted?'✓ Lesson completed':'✓ Mark lesson complete';$('dCompleteLesson').classList.toggle('done',state.dCompleted) };
@@ -706,7 +720,7 @@
     for(let i=0;i<parts.length;i++){const sp=document.createElement('span');sp.className='crumb-separator';sp.textContent='/';b.append(sp);b.append(make(parts[i][0],parts[i][1]));}
   };
   function show(route){
-    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='sequential'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&actual!=='bases'&&actual!=='boolean'&&actual!=='combi'&&!/^combi-[0-5]$/.test(actual)&&!/^boolean-[0-4]$/.test(actual)&&!/^bases-[0-5]$/.test(actual)&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
+    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='sequential'&&actual!=='counter'&&actual!=='register'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&actual!=='bases'&&actual!=='boolean'&&actual!=='combi'&&!/^combi-[0-5]$/.test(actual)&&!/^boolean-[0-4]$/.test(actual)&&!/^bases-[0-5]$/.test(actual)&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
     if(actual==='flipflops')actual='sequential';
     if(actual.startsWith('custom-')&&!state.chapters.some(c=>c.id===actual.slice(7)))actual='overview';
     selected=actual;
@@ -714,7 +728,7 @@
     $('overviewNav').classList.toggle('active',actual==='overview');
     $('sequentialNav').classList.toggle('active',actual==='sequential');
     $('jkLessonNav').classList.toggle('active',actual==='jk');
-    $('dLessonNav').classList.toggle('active',actual==='d');
+    $('dLessonNav').classList.toggle('active',actual==='d');$('counterNav').classList.toggle('active',actual==='counter');$('registerNav').classList.toggle('active',actual==='register');
     $('diodeChapterNav').classList.toggle('active',actual==='diode');
     $('basesChapterNav').classList.toggle('active',actual==='bases');
     $('booleanChapterNav').classList.toggle('active',actual==='boolean');
@@ -732,6 +746,8 @@
     else if(/^boolean-[0-4]$/.test(actual)){$('booleanLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsBooleanLesson?.(i);crumbs([['Boolean Algebra','boolean'],[['Boolean variables','Logic gates','Boolean theorems','Minterms & SOP','Karnaugh maps'][i],null]]);}
     else if(/^bases-[0-5]$/.test(actual)){$('basesLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsBasesLesson?.(i);crumbs([['Conversion Between Bases','bases'],[['Number systems','Base conversion','BCD & Gray code','Binary addition','Negative numbers','Carry & overflow'][i],null]]);}
     else if(actual==='sequential'){$('chapterView').hidden=false;crumbs([['Sequential Logic',null]]);}
+    else if(actual==='counter'){$('counterView').hidden=false;crumbs([['Sequential Logic','sequential'],['Synchronous Counters',null]]);}
+    else if(actual==='register'){$('registerView').hidden=false;crumbs([['Sequential Logic','sequential'],['Registers',null]]);}
     else if(actual==='jk'){$('jkLessonView').hidden=false;crumbs([['Sequential Logic','sequential'],['JK Flip-Flop',null]]);}
     else if(actual==='d'){$('dLessonView').hidden=false;crumbs([['Sequential Logic','sequential'],['D Flip-Flop',null]]);}
     else if(actual==='diode'){$('diodeChapterView').hidden=false;crumbs([['Diode',null]]);}
@@ -771,7 +787,7 @@
     show('sequential');
   };
   $('jkLessonNav').onclick=()=>show('jk');
-  $('dLessonNav').onclick=()=>show('d');
+  $('dLessonNav').onclick=()=>show('d');$('counterNav').onclick=()=>show('counter');$('registerNav').onclick=()=>show('register');
   $('diodeChapterNav').onclick=()=>show('diode');
   $('basesChapterNav').onclick=()=>show('bases');
   $('booleanChapterNav').onclick=()=>show('boolean');
@@ -803,7 +819,7 @@
   window.electronicsBasesNavigate=show;
   window.electronicsBooleanNavigate=show;
   window.electronicsCombiNavigate=show;
-  $('startChapter').onclick=()=>show('sequential');$('openJK').onclick=()=>show('jk');$('openD').onclick=()=>show('d');
+  $('startChapter').onclick=()=>show('sequential');$('openJK').onclick=()=>show('jk');$('openD').onclick=()=>show('d');$('openCounter').onclick=()=>show('counter');$('openRegister').onclick=()=>show('register');
   $('mobileMenu').onclick=()=>{$('courseSidebar').classList.toggle('open')};
   $('completeLesson').onclick=()=>{state.completed=!state.completed;save();progress()};
   $('dCompleteLesson').onclick=()=>{state.dCompleted=!state.dCompleted;save();progress()};
@@ -1570,5 +1586,21 @@ const cards=$('combiCards');names.forEach((name,i)=>{const card=document.createE
 window.electronicsCombiLesson=render;
 })();
 </script>
-</body>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let M=8,counter=0,pulses=0,reg=11,serial=1,mode='right';
+function button(t,fn,active){const b=document.createElement('button');b.textContent=t;b.type='button';if(active)b.className='active';b.onclick=fn;return b}
+function bank(id,n,width){const box=$(id);box.replaceChildren();for(let i=width-1;i>=0;i--){const el=document.createElement('div');el.textContent=(n>>i)&1;el.title='Q'+i;box.append(el)}}
+function counterRender(){const c=$('seqCounterMods');c.replaceChildren();[4,6,8,10].forEach(n=>c.append(button('Modulo '+n,()=>{M=n;counter=0;pulses=0;counterRender()},n===M)));bank('seqCounterBits',counter,Math.ceil(Math.log2(M)));$('seqCounterResult').textContent=counter+' → '+((counter+1)%M);$('seqCounterNote').textContent='Clock pulses: '+pulses+'. Number of required flip-flops: '+Math.ceil(Math.log2(M))+'.'}
+$('seqCounterClock').onclick=()=>{counter=(counter+1)%M;pulses++;counterRender()};
+$('seqCounterReset').onclick=()=>{counter=0;pulses=0;counterRender()};
+function registerRender(){const c=$('seqRegisterModes');c.replaceChildren();for(const [value,label] of [['right','Shift right'],['left','Shift left'],['rotate','Rotate left'],['load','Load 0101']])c.append(button(label,()=>{mode=value;registerRender()},mode===value));bank('seqRegisterBits',reg,4);$('seqRegisterResult').textContent=reg.toString(2).padStart(4,'0')+'₂';$('seqSerial').textContent='Serial input = '+serial;$('seqRegisterNote').textContent='On each clock edge: '+(mode==='load'?'load 0101':mode==='right'?'shift right, inserting serial D at Q₃':mode==='left'?'shift left, inserting serial D at Q₀':'rotate left, wrapping Q₃ into Q₀')+'.';}
+$('seqSerial').onclick=()=>{serial^=1;registerRender()};
+$('seqRegClock').onclick=()=>{reg=mode==='right'?((serial<<3)|(reg>>1))&15:mode==='left'?((reg<<1)|serial)&15:mode==='rotate'?((reg<<1)|(reg>>3))&15:5;registerRender()};
+$('seqRegReset').onclick=()=>{reg=11;registerRender()};
+counterRender();registerRender();
+})();
+</script></body>
 </html>
