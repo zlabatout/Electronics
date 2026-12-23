@@ -22,7 +22,13 @@
 .side-button.active,.chapter-button.active{background:#1a3145;color:#71f7e4}
 .side-icon{font-size:18px;width:21px;display:inline-block;text-align:center}
 .chapter-button .chapter-chevron{margin-left:auto;font-size:16px;transition:transform .2s}
-.chapter-button[aria-expanded=true] .chapter-chevron{transform:rotate(90deg)}
+.chapter-heading{display:flex;align-items:center;border-radius:11px;gap:3px}
+.chapter-heading .chapter-button{flex:1;min-width:0}
+.chapter-heading .chapter-expand{flex:none;width:37px;height:39px;display:grid;place-items:center;border:1px solid #344a68;color:#98b6d8;background:#17263e;border-radius:10px;cursor:pointer;touch-action:manipulation;transition:background .15s}
+.chapter-heading .chapter-expand:hover,.chapter-heading .chapter-expand:focus-visible{background:#274563;color:#78f9e5;border-color:#43bdb4}
+.chapter-expand .chapter-chevron{display:inline-block;font-size:22px;line-height:1;transition:transform .18s}
+.chapter-expand[aria-expanded=true] .chapter-chevron{transform:rotate(90deg)}
+.lesson-stack[hidden]{display:none!important}
 .lesson-stack{margin:3px 0 16px 18px;border-left:1px solid #354563;padding:4px 0 4px 12px}
 .lesson-button{padding:11px 12px;gap:9px;font-size:12px}
 .lesson-button.active{background:#223651;color:#77f3e5;box-shadow:inset 3px 0 #39d8cf}
@@ -152,6 +158,37 @@
 .base-q p{margin:0 0 10px;font-size:14px}
 .base-chart{width:100%;height:auto;max-height:215px;background:#0b162a;border-radius:11px}
 @media(max-width:560px){.base-controls label{min-width:95px}.base-cell{padding:7px;min-width:37px}}
+
+/* Boolean Algebra chapter */
+#booleanChapterView[hidden],#booleanLessonView[hidden]{display:none!important}
+.bool-page{max-width:1140px}
+.bool-card{background:#172744;border:1px solid #344a66;border-radius:18px;padding:19px;margin:15px 0}
+.bool-card h3{font-size:17px;margin:0 0 10px}
+.bool-card p{color:#b8cce4;font-size:13px;line-height:1.75}
+.bool-controls{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}
+.bool-controls button{background:#243754;color:#cbdcf2;border:1px solid #47617d;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:800;touch-action:manipulation}
+.bool-controls button.active{background:#1b564d;border-color:#44e9d1;color:#82f7e5}
+.bool-output{display:inline-flex;align-items:center;justify-content:center;min-width:75px;min-height:64px;font:900 34px ui-monospace,monospace;background:#143b47;border:1px solid #46c9c0;color:#74f8e2;border-radius:14px}
+.bool-table{border-collapse:collapse;width:100%;margin:13px 0;text-align:center}
+.bool-table th,.bool-table td{padding:8px;border:1px solid #39516e;font:750 13px ui-monospace,monospace}
+.bool-table th{color:#a5bcda;background:#1b304c}
+.bool-table td{color:#e6f4ff}
+.bool-table tr.active td{background:#235248;color:#a7ffeb}
+.bool-logic{width:100%;max-width:660px;display:block;margin:10px auto;background:#0c1a30;border:1px solid #2a3e5c;border-radius:13px}
+.bool-identity{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.bool-identity .base-cell{min-width:180px}
+.bool-kgrid{display:grid;grid-template-columns:43px repeat(4,minmax(45px,1fr));max-width:550px;gap:5px;margin:16px auto}
+.bool-kgrid button,.bool-kgrid .klab{display:grid;place-items:center;min-height:55px;border-radius:9px;text-align:center;font:900 17px ui-monospace,monospace}
+.bool-kgrid .klab{background:#1b2d49;color:#a7c4e5;font-size:12px}
+.bool-kgrid button{background:#263a55;border:1px solid #526988;color:#d8e9ff;touch-action:manipulation}
+.bool-kgrid button.on{background:#276e62;border-color:#63edda;color:#e5fff8}
+.bool-kgrid button.dc{background:#64522e;border-color:#e0b563;color:#ffe9b0}
+.bool-kgrid button:focus-visible{outline:3px solid #f4e8a0}
+.bool-note{font-size:12px;color:#a4bdd8;line-height:1.7}
+.bool-formula{font:850 clamp(17px,2.7vw,27px) ui-monospace,monospace;color:#7cebd9;overflow-wrap:anywhere}
+.bool-input{background:#0d192d;border:1px solid #435b77;border-radius:9px;color:#eaf5ff;padding:10px;width:100%;font:700 13px ui-monospace,monospace}
+.bool-feedback{font-size:13px;margin:8px 0;color:#80f4dd}
+@media(max-width:600px){.bool-card{padding:14px}.bool-kgrid{gap:3px;grid-template-columns:33px repeat(4,minmax(0,1fr))}.bool-kgrid button,.bool-kgrid .klab{min-height:45px;font-size:13px}.bool-controls button{padding:9px}}
 </style>
 </head>
 <body>
@@ -163,7 +200,7 @@
     <button class="side-button" id="overviewNav" type="button"><span class="side-icon">⌂</span> Overview</button>
     <div class="side-label" style="margin-top:20px">Chapters</div>
     <div id="chapterNavList">
-      <button class="chapter-button" id="basesChapterNav" type="button"><span class="side-icon">₁₀</span> Bases &amp; Representation <span class="chapter-chevron">›</span></button>
+      <div class="chapter-heading"><button class="chapter-button" id="basesChapterNav" type="button"><span class="side-icon">₁₀</span> Bases &amp; Representation</button><button class="chapter-expand" type="button" data-stack="basesLessonStack" aria-label="Expand or collapse Bases and Representation" aria-controls="basesLessonStack" aria-expanded="true"><span class="chapter-chevron">›</span></button></div>
       <div class="lesson-stack" id="basesLessonStack">
         <button class="lesson-button" data-bases-lesson="0" type="button"><span class="lesson-dot"></span> Number systems</button>
         <button class="lesson-button" data-bases-lesson="1" type="button"><span class="lesson-dot"></span> Base conversion</button>
@@ -172,13 +209,21 @@
         <button class="lesson-button" data-bases-lesson="4" type="button"><span class="lesson-dot"></span> Negative numbers</button>
         <button class="lesson-button" data-bases-lesson="5" type="button"><span class="lesson-dot"></span> Carry &amp; overflow</button>
       </div>
-      <button class="chapter-button" id="flipFlopsNav" type="button" aria-expanded="true"><span class="side-icon">◈</span> Flip-Flops <span class="chapter-chevron">›</span></button>
-      <div class="lesson-stack" id="flipLessonStack">
+      <div class="chapter-heading"><button class="chapter-button" id="booleanChapterNav" type="button"><span class="side-icon">∧</span> Boolean Algebra &amp; Logic Functions</button><button class="chapter-expand" type="button" data-stack="booleanLessonStack" aria-label="Expand or collapse Boolean Algebra and Logic Functions" aria-controls="booleanLessonStack" aria-expanded="false"><span class="chapter-chevron">›</span></button></div>
+      <div class="lesson-stack" id="booleanLessonStack" hidden>
+        <button class="lesson-button" type="button" data-boolean-lesson="0"><span class="lesson-dot"></span> Boolean variables</button>
+        <button class="lesson-button" type="button" data-boolean-lesson="1"><span class="lesson-dot"></span> Logic gates</button>
+        <button class="lesson-button" type="button" data-boolean-lesson="2"><span class="lesson-dot"></span> Boolean theorems</button>
+        <button class="lesson-button" type="button" data-boolean-lesson="3"><span class="lesson-dot"></span> Minterms &amp; SOP</button>
+        <button class="lesson-button" type="button" data-boolean-lesson="4"><span class="lesson-dot"></span> Karnaugh maps</button>
+      </div>
+      <div class="chapter-heading"><button class="chapter-button" id="flipFlopsNav" type="button"><span class="side-icon">◈</span> Flip-Flops</button><button class="chapter-expand" type="button" data-stack="flipLessonStack" aria-label="Expand or collapse Flip-Flops" aria-controls="flipLessonStack" aria-expanded="false"><span class="chapter-chevron">›</span></button></div>
+      <div class="lesson-stack" id="flipLessonStack" hidden>
         <button class="lesson-button active" id="jkLessonNav" type="button"><span class="lesson-dot"></span> JK Flip-Flop</button>
         <button class="lesson-button" id="dLessonNav" type="button"><span class="lesson-dot"></span> D Flip-Flop</button>
       </div>
-      <button class="chapter-button" id="diodeChapterNav" type="button"><span class="side-icon">▷</span> Diode <span class="chapter-chevron">›</span></button>
-      <div class="lesson-stack" id="diodeLessonStack">
+      <div class="chapter-heading"><button class="chapter-button" id="diodeChapterNav" type="button"><span class="side-icon">▷</span> Diode</button><button class="chapter-expand" type="button" data-stack="diodeLessonStack" aria-label="Expand or collapse Diode" aria-controls="diodeLessonStack" aria-expanded="false"><span class="chapter-chevron">›</span></button></div>
+      <div class="lesson-stack" id="diodeLessonStack" hidden>
         <button class="lesson-button" data-diode-lesson="0" type="button"><span class="lesson-dot"></span> Diode basics</button>
         <button class="lesson-button" data-diode-lesson="1" type="button"><span class="lesson-dot"></span> I–V characteristic</button>
         <button class="lesson-button" data-diode-lesson="2" type="button"><span class="lesson-dot"></span> Equivalent models</button>
@@ -201,12 +246,13 @@
       <div class="course-card featured-card" style="margin-bottom:20px"><small>Chapter 01 · 6 interactive lessons · Based on Conversion_bases (Parts 1 &amp; 2)</small><h2>₁₀ Conversion Between Bases &amp; Number Representation</h2><p>Binary, decimal, octal and hexadecimal; positional weights; conversions; BCD and Gray code; binary addition; signed representations; and overflow.</p><button class="course-cta" id="startBases" type="button">Start Chapter 1 →</button></div>
       <div class="page-grid">
         <div class="course-card featured-card">
-          <small>Chapter 02 · 2 lessons</small><h2>◈ Flip-Flops</h2><p>Discover how digital circuits remember a bit. Explore the JK flip-flop and the D (data) flip-flop using animated, interactive simulations.</p>
+          <small>Chapter 03 · 2 lessons</small><h2>◈ Flip-Flops</h2><p>Discover how digital circuits remember a bit. Explore the JK flip-flop and the D (data) flip-flop using animated, interactive simulations.</p>
           <button class="course-cta" id="startChapter" type="button">Explore Flip-Flops →</button>
         </div>
-        <div class="course-card"><small>Your progress</small><h2 id="progressNumber">0 of 2</h2><p>Lessons completed</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressLabel">0% complete</small></div>
+        <div class="course-card"><small>Your progress</small><h2 id="progressNumber">0 of 17</h2><p>Lessons completed</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressLabel">0% complete</small></div>
       </div>
-      <div class="course-card" style="margin-top:19px"><small>Chapter 03 · 4 lessons · Source: Diode.pptx</small><h2>▷ Diode</h2><p>Understand anode and cathode, forward and reverse bias, current–voltage characteristics, equivalent models, half-wave rectification, and applications with live interactive experiments.</p><button class="course-cta" id="startDiode" type="button">Explore Diode →</button></div>
+      <div class="course-card" style="margin-top:19px"><small>Chapter 02 · 5 lessons · Sources: Boolean Algebra Part 1 &amp; Karnaugh Table Part 2</small><h2>∧ Boolean Algebra &amp; Logic Functions</h2><p>Experiment with logic gates, build truth tables, use Boolean identities, construct canonical forms, and simplify with interactive Karnaugh maps.</p><button class="course-cta" id="startBoolean" type="button">Explore Boolean Algebra →</button></div>
+      <div class="course-card" style="margin-top:19px"><small>Chapter 04 · 4 lessons · Source: Diode.pptx</small><h2>▷ Diode</h2><p>Understand anode and cathode, forward and reverse bias, current–voltage characteristics, equivalent models, half-wave rectification, and applications with live interactive experiments.</p><button class="course-cta" id="startDiode" type="button">Explore Diode →</button></div>
       <div id="addedOverviewChapters"></div>
     </section>
 
@@ -229,22 +275,39 @@
  </div>
  <div style="display:flex;gap:10px;justify-content:space-between"><button id="basesPrev" class="btn-secondary" type="button">← Previous</button><button id="basesNext" class="btn-primary" type="button">Next lesson →</button></div>
 </section>
+
+<section class="course-page bool-page" id="booleanChapterView" hidden>
+ <p class="intro-kicker">Chapter 02 · Boolean Algebra &amp; Logic Functions</p>
+ <h1 class="page-title">Boolean Algebra <span style="color:#5fead8">&amp; Logic Functions</span></h1>
+ <p class="page-subtitle">Based on your two course presentations. Learn 0/1 logic, live gate circuits, Boolean theorems, first canonical form and Karnaugh simplification with hands-on exercises.</p>
+ <div id="booleanLessonCards"></div>
+</section>
+<section class="course-page bool-page" id="booleanLessonView" hidden>
+ <div class="lesson-toolbar"><span id="boolKicker" class="lesson-kicker">CHAPTER 02 / LESSON 01</span><button id="boolComplete" class="complete-button" type="button">✓ Mark lesson complete</button></div>
+ <p class="intro-kicker">Digital electronics · Interactive lab</p>
+ <h1 id="boolTitle" class="page-title">Boolean Algebra</h1>
+ <p id="boolSubtitle" class="page-subtitle"></p>
+ <div id="boolTabs" class="bool-controls"></div>
+ <div id="boolContent"></div>
+ <div class="bool-card"><h3>Knowledge check</h3><p id="boolQuestion"></p><div class="bool-controls" id="boolChoices"></div><p id="boolFeedback" class="bool-feedback" aria-live="polite"></p></div>
+ <div style="display:flex;gap:10px;justify-content:space-between"><button class="btn-secondary" id="boolPrev" type="button">← Previous</button><button class="btn-primary" id="boolNext" type="button">Next lesson →</button></div>
+</section>
     <section class="course-page" id="chapterView" hidden>
-      <p class="intro-kicker">Chapter 02 · Sequential logic</p><h1 class="page-title">Flip-Flops</h1>
+      <p class="intro-kicker">Chapter 03 · Sequential logic</p><h1 class="page-title">Flip-Flops</h1>
       <p class="page-subtitle">Flip-flops are circuits that can remember one bit. Explore what determines their state and when that state changes.</p>
       <div class="course-card"><small>Lesson 01 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">JK</div><div><strong>JK Flip-Flop</strong><p>Hold, Reset, Set, Toggle · Timing waveforms · Live clock</p></div><button type="button" class="course-cta" id="openJK">Open lesson →</button></div></div>
       <div class="course-card" style="margin-top:18px"><small>Lesson 02 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">D</div><div><strong>D Flip-Flop</strong><p>Data input D · Rising-edge capture · Live Q and Q̅ · Timing diagram</p></div><button type="button" class="course-cta" id="openD">Open lesson →</button></div></div>
     </section>
 
 <section class="course-page di-page" id="diodeChapterView" hidden>
-<p class="intro-kicker">Chapter 03 · Semiconductor devices</p>
+<p class="intro-kicker">Chapter 04 · Semiconductor devices</p>
 <h1 class="page-title">Diode</h1>
 <p class="page-subtitle">Learn from your uploaded <b>Diode.pptx</b> through animations, experiments and small challenges. A diode conducts mainly in one direction and blocks in the other.</p>
 <div class="di-box"><h3>Chapter map</h3><p class="di-muted">Follow the lessons in order, or pick a topic to explore.</p>
 <div id="diodeLessonCards"></div></div>
 </section>
 <section class="course-page di-page" id="diodeLessonView" hidden>
- <div class="lesson-toolbar"><span class="lesson-kicker" id="diodeKicker">CHAPTER 03 · LESSON 01</span><button id="diodeComplete" class="complete-button" type="button">✓ Mark lesson complete</button></div>
+ <div class="lesson-toolbar"><span class="lesson-kicker" id="diodeKicker">CHAPTER 04 · LESSON 01</span><button id="diodeComplete" class="complete-button" type="button">✓ Mark lesson complete</button></div>
  <p class="intro-kicker">Electronic components · Animated lesson</p>
  <h1 class="page-title" id="diodeTitle">Diode basics</h1>
  <p class="page-subtitle" id="diodeSubtitle"></p>
@@ -257,7 +320,7 @@
 
 
 <section class="wrapper d-lesson" id="dLessonView" hidden>
-  <div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 02 &nbsp; / &nbsp; LESSON 02</div><button id="dCompleteLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
+  <div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 03 &nbsp; / &nbsp; LESSON 02</div><button id="dCompleteLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
   <section class="hero">
     <div>
       <p class="eyebrow">Digital electronics made visual</p>
@@ -345,7 +408,7 @@
 </section>
 
 <div class="wrapper" id="jkLessonView">
-<div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 02 &nbsp; / &nbsp; LESSON 01</div><button id="completeLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
+<div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 03 &nbsp; / &nbsp; LESSON 01</div><button id="completeLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
   <header class="topbar">
     <div class="brand"><div class="brandmark" aria-hidden="true">⌁</div> LOGIC <span style="color:#4a617d">/</span> LAB</div>
     <div class="tag">100% interactive · Works offline</div>
@@ -565,15 +628,15 @@
   'use strict';
   const $=s=>document.getElementById(s);
   const storageKey='electronics_academy_v1';
-  const fallback={completed:false,dCompleted:false,diodeCompleted:[false,false,false,false],basesCompleted:[false,false,false,false,false,false],chapters:[]};
+  const fallback={completed:false,dCompleted:false,diodeCompleted:[false,false,false,false],basesCompleted:[false,false,false,false,false,false],booleanCompleted:[false,false,false,false,false],chapters:[]};
   let state=fallback;
-  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object')state={completed:!!saved.completed,dCompleted:!!saved.dCompleted,diodeCompleted:Array.isArray(saved.diodeCompleted)?[0,1,2,3].map(i=>!!saved.diodeCompleted[i]):[false,false,false,false],basesCompleted:Array.isArray(saved.basesCompleted)?[0,1,2,3,4,5].map(i=>!!saved.basesCompleted[i]):[false,false,false,false,false,false],chapters:Array.isArray(saved.chapters)?saved.chapters.filter(c=>c&&typeof c.title==='string').slice(0,40):[]};}catch(e){}
+  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object')state={completed:!!saved.completed,dCompleted:!!saved.dCompleted,diodeCompleted:Array.isArray(saved.diodeCompleted)?[0,1,2,3].map(i=>!!saved.diodeCompleted[i]):[false,false,false,false],basesCompleted:Array.isArray(saved.basesCompleted)?[0,1,2,3,4,5].map(i=>!!saved.basesCompleted[i]):[false,false,false,false,false,false],booleanCompleted:Array.isArray(saved.booleanCompleted)?[0,1,2,3,4].map(i=>!!saved.booleanCompleted[i]):[false,false,false,false,false],chapters:Array.isArray(saved.chapters)?saved.chapters.filter(c=>c&&typeof c.title==='string').slice(0,40):[]};}catch(e){}
   const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}};
   const clean=s=>String(s||'').trim().slice(0,65);
-  const views=['overviewView','chapterView','customChapterView','jkLessonView','dLessonView','diodeChapterView','diodeLessonView','basesChapterView','basesLessonView'];
+  const views=['overviewView','chapterView','customChapterView','jkLessonView','dLessonView','diodeChapterView','diodeLessonView','basesChapterView','basesLessonView','booleanChapterView','booleanLessonView'];
   let selected='jk';
   const closeMenu=()=>{$('courseSidebar').classList.remove('open')};
-  const progress=()=>{const n=Number(state.completed)+Number(state.dCompleted)+state.diodeCompleted.filter(Boolean).length+state.basesCompleted.filter(Boolean).length,pct=Math.round(n/12*100);$('progressNumber').textContent=n+' of 12';$('progressFill').style.width=pct+'%';$('progressLabel').textContent=pct+'% complete';$('completeLesson').textContent=state.completed?'✓ Lesson completed':'✓ Mark lesson complete';$('completeLesson').classList.toggle('done',state.completed);$('dCompleteLesson').textContent=state.dCompleted?'✓ Lesson completed':'✓ Mark lesson complete';$('dCompleteLesson').classList.toggle('done',state.dCompleted) };
+  const progress=()=>{const n=Number(state.completed)+Number(state.dCompleted)+state.diodeCompleted.filter(Boolean).length+state.basesCompleted.filter(Boolean).length+state.booleanCompleted.filter(Boolean).length,pct=Math.round(n/17*100);$('progressNumber').textContent=n+' of 17';$('progressFill').style.width=pct+'%';$('progressLabel').textContent=pct+'% complete';$('completeLesson').textContent=state.completed?'✓ Lesson completed':'✓ Mark lesson complete';$('completeLesson').classList.toggle('done',state.completed);$('dCompleteLesson').textContent=state.dCompleted?'✓ Lesson completed':'✓ Mark lesson complete';$('dCompleteLesson').classList.toggle('done',state.dCompleted) };
   const crumbs=(parts)=>{
     const b=$('breadcrumbs');b.replaceChildren();
     const make=(text,route)=>{const node=document.createElement(route?'a':'b');node.textContent=text;if(route){node.href='#'+route;node.addEventListener('click',e=>{e.preventDefault();show(route)})}return node};
@@ -581,7 +644,7 @@
     for(let i=0;i<parts.length;i++){const sp=document.createElement('span');sp.className='crumb-separator';sp.textContent='/';b.append(sp);b.append(make(parts[i][0],parts[i][1]));}
   };
   function show(route){
-    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&actual!=='bases'&&!/^bases-[0-5]$/.test(actual)&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
+    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&actual!=='bases'&&actual!=='boolean'&&!/^boolean-[0-4]$/.test(actual)&&!/^bases-[0-5]$/.test(actual)&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
     if(actual.startsWith('custom-')&&!state.chapters.some(c=>c.id===actual.slice(7)))actual='overview';
     selected=actual;
     for(const id of views)$(id).hidden=true;
@@ -591,11 +654,15 @@
     $('dLessonNav').classList.toggle('active',actual==='d');
     $('diodeChapterNav').classList.toggle('active',actual==='diode');
     $('basesChapterNav').classList.toggle('active',actual==='bases');
+    $('booleanChapterNav').classList.toggle('active',actual==='boolean');
+    document.querySelectorAll('[data-boolean-lesson]').forEach(b=>b.classList.toggle('active',actual==='boolean-'+b.dataset.booleanLesson));
     document.querySelectorAll('[data-bases-lesson]').forEach(b=>b.classList.toggle('active',actual==='bases-'+b.dataset.basesLesson));
     document.querySelectorAll('[data-diode-lesson]').forEach(b=>b.classList.toggle('active',actual==='diode-'+b.dataset.diodeLesson));
     document.querySelectorAll('[data-custom-id]').forEach(n=>n.classList.toggle('active',actual==='custom-'+n.dataset.customId));
     if(actual==='overview'){$('overviewView').hidden=false;crumbs([]);}
     else if(actual==='bases'){$('basesChapterView').hidden=false;crumbs([['Conversion Between Bases',null]]);}
+    else if(actual==='boolean'){$('booleanChapterView').hidden=false;crumbs([['Boolean Algebra',null]]);}
+    else if(/^boolean-[0-4]$/.test(actual)){$('booleanLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsBooleanLesson?.(i);crumbs([['Boolean Algebra','boolean'],[['Boolean variables','Logic gates','Boolean theorems','Minterms & SOP','Karnaugh maps'][i],null]]);}
     else if(/^bases-[0-5]$/.test(actual)){$('basesLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsBasesLesson?.(i);crumbs([['Conversion Between Bases','bases'],[['Number systems','Base conversion','BCD & Gray code','Binary addition','Negative numbers','Carry & overflow'][i],null]]);}
     else if(actual==='flipflops'){$('chapterView').hidden=false;crumbs([['Flip-Flops',null]]);}
     else if(actual==='jk'){$('jkLessonView').hidden=false;crumbs([['Flip-Flops','flipflops'],['JK Flip-Flop',null]]);}
@@ -640,18 +707,34 @@
   $('dLessonNav').onclick=()=>show('d');
   $('diodeChapterNav').onclick=()=>show('diode');
   $('basesChapterNav').onclick=()=>show('bases');
+  $('booleanChapterNav').onclick=()=>show('boolean');
+  $('startBoolean').onclick=()=>show('boolean');
+  document.querySelectorAll('[data-boolean-lesson]').forEach(b=>b.onclick=()=>show('boolean-'+b.dataset.booleanLesson));
+  // The chevron is its own real, touch-friendly control: it toggles the lesson list without navigating.
+  document.querySelectorAll('.chapter-expand').forEach(toggle=>{
+    const list=$(toggle.dataset.stack);
+    if(!list)return;
+    list.hidden=toggle.getAttribute('aria-expanded')!=='true';
+    toggle.addEventListener('click',()=>{
+      const open=toggle.getAttribute('aria-expanded')!=='true';
+      toggle.setAttribute('aria-expanded',String(open));
+      list.hidden=!open;
+    });
+  });
   $('startBases').onclick=()=>show('bases');
   document.querySelectorAll('[data-bases-lesson]').forEach(b=>b.onclick=()=>show('bases-'+b.dataset.basesLesson));
   $('startDiode').onclick=()=>show('diode');
   document.querySelectorAll('[data-diode-lesson]').forEach(b=>b.onclick=()=>show('diode-'+b.dataset.diodeLesson));
   window.electronicsDiodeNavigate=show;
   window.electronicsBasesNavigate=show;
+  window.electronicsBooleanNavigate=show;
   $('startChapter').onclick=()=>show('flipflops');$('openJK').onclick=()=>show('jk');$('openD').onclick=()=>show('d');
   $('mobileMenu').onclick=()=>{$('courseSidebar').classList.toggle('open')};
   $('completeLesson').onclick=()=>{state.completed=!state.completed;save();progress()};
   $('dCompleteLesson').onclick=()=>{state.dCompleted=!state.dCompleted;save();progress()};
   window.electronicsDiodeProgress={get:()=>state.diodeCompleted,set:(i,v)=>{state.diodeCompleted[i]=v;save();progress()}};
   window.electronicsBasesProgress={get:()=>state.basesCompleted,set:(i,v)=>{state.basesCompleted[i]=v;save();progress()}};
+  window.electronicsBooleanProgress={get:()=>state.booleanCompleted,set:(i,v)=>{state.booleanCompleted[i]=v;save();progress()}};
   window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
   renderCustom();progress();show(location.hash.slice(1)||'overview');
 })();
@@ -899,7 +982,7 @@ function renderRectifier(){
 }
 function render(i){
  state.lesson=i;
- $('diodeKicker').textContent='CHAPTER 03 / LESSON 0'+(i+1);
+ $('diodeKicker').textContent='CHAPTER 04 / LESSON 0'+(i+1);
  $('diodeTitle').textContent=titles[i];$('diodeSubtitle').textContent=subtitles[i];
  const tabs=$('diodeLessonTabs');tabs.replaceChildren();
  titles.forEach((name,n)=>tabs.append(btn((n+1)+'. '+name,()=>window.electronicsDiodeNavigate('diode-'+n),i===n)));
@@ -1082,6 +1165,207 @@ names.forEach((name,i)=>{
  card.append(badge,info,open);cards.append(card);
 });
 window.electronicsBasesLesson=render;
+})();
+</script>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['Boolean variables','Logic gates','Boolean theorems','Minterms & SOP','Karnaugh maps'];
+const details=[
+ 'Learn how logical variables represent two mutually exclusive states and create a truth table.',
+ 'Interact with Buffer, NOT, AND, OR, NAND, NOR, XOR and XNOR to understand every gate.',
+ 'Verify Boolean identities, absorption, distributivity and De Morgan’s laws using live input states.',
+ 'Generate truth tables and the first canonical form: sum of products made of minterms.',
+ 'Draw and simplify a three-variable Karnaugh map in Gray-code order, including don’t-care cells.'
+];
+const qa=[
+ ['How many truth-table rows do 3 input variables need?',['3','6','8'],2,'2³ = 8 possible input combinations.'],
+ ['When is XOR equal to 1?',['Inputs differ','Both inputs equal 1','Inputs agree'],0,'XOR is 1 if and only if the inputs are different.'],
+ ['Which expression is equal to A + A·B?',['B','A','A+B'],1,'Absorption: A + AB = A.'],
+ ['A minterm is a product (AND) term that corresponds to:',['Exactly one input combination','Every combination','Only input 000'],0,'A minterm matches one row of the truth table.'],
+ ['What is the valid size of a Karnaugh group?',['Any count','A power of 2','An odd number'],1,'Valid group sizes are 1, 2, 4, 8, …']
+];
+let current=0,A=0,B=0,C=0,gate='AND',expr='AB + C',minterms=[1,3,5,7],dontcares=[];
+const gates=['BUF','NOT','AND','OR','NAND','NOR','XOR','XNOR'];
+const step=(title,content)=>{const el=document.createElement('section');el.className='bool-card';el.innerHTML='<h3>'+title+'</h3>'+content;return el};
+const button=(label,selected,callback)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(selected)b.classList.add('active');b.onclick=callback;return b};
+const gateEval=(g,a,b)=>({BUF:a,NOT:1-a,AND:a&b,OR:a|b,NAND:1-(a&b),NOR:1-(a|b),XOR:a^b,XNOR:1-(a^b)})[g];
+function table(headers,rows,active){
+ let s='<table class="bool-table"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>';
+ rows.forEach((row,i)=>s+='<tr'+(active===i?' class="active"':'')+'>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>');
+ return s+'</tbody></table>';
+}
+function drawCircuit(g,a,b,out){
+ const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ s.setAttribute('viewBox','0 0 600 235');s.setAttribute('class','bool-logic');s.setAttribute('role','img');s.setAttribute('aria-label','Animated logic gate circuit');
+ const add=(tag,attrs,text)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;s.append(e);return e};
+ add('line',{x1:45,y1:75,x2:235,y2:75,stroke:a?'#64efda':'#61738e','stroke-width':5});
+ if(!['NOT','BUF'].includes(g))add('line',{x1:45,y1:155,x2:235,y2:155,stroke:b?'#64efda':'#61738e','stroke-width':5});
+ add('rect',{x:234,y:39,width:155,height:148,rx:25,fill:'#1b2b49',stroke:'#9d8adf','stroke-width':3});
+ add('text',{x:310,y:123,'text-anchor':'middle','font-size':29,'font-weight':900,fill:'#e9f4ff'},g);
+ add('line',{x1:390,y1:112,x2:525,y2:112,stroke:out?'#64efda':'#667b98','stroke-width':5});
+ add('circle',{cx:530,cy:112,r:19,fill:out?'#63eed7':'#243a54',stroke:out?'#bffff1':'#617c9b','stroke-width':3});
+ add('text',{x:530,y:119,'text-anchor':'middle','font-size':20,'font-weight':900,fill:out?'#09232b':'#fff'},String(out));
+ add('text',{x:50,y:52,fill:'#cadbf0','font-size':17},'A = '+a);
+ if(!['NOT','BUF'].includes(g))add('text',{x:50,y:181,fill:'#cadbf0','font-size':17},'B = '+b);
+ add('text',{x:502,y:84,fill:'#cadbf0','font-size':17},'F');
+ return s;
+}
+function lessonVariables(box){
+ const card=step('Two-state circuit: switch and lamp','<p>Boolean algebra, introduced by George Boole in 1847, uses variables that can be only <b>0 or 1</b>. The course represents an open switch by 0 and a closed switch by 1. A lamp can only light when the circuit closes.</p><div id="boSwitches" class="bool-controls"></div><div id="boSwitchResult" class="bool-formula"></div>');
+ box.append(card);
+ function draw(){const x=$('boSwitches');x.replaceChildren();x.append(button(A?'Switch CLOSED · 1':'Switch OPEN · 0',!!A,()=>{A=1-A;draw()}));$('boSwitchResult').textContent=A?'💡 Lamp ON · 1':'○ Lamp OFF · 0';}
+ draw();
+ const t=step('Truth tables','<p>A logical function with <b>n</b> binary inputs has <b>2ⁿ</b> input combinations. Explore a function with two or three inputs.</p><div id="boTables" class="bool-controls"></div><div id="boTruth"></div>');
+ box.append(t);
+ let n=2;function drawTable(){let rows=[];for(let i=0;i<2**n;i++){let bits=i.toString(2).padStart(n,'0').split('').map(Number);rows.push([...bits,bits.reduce((a,b)=>a&b,1)]);}
+ $('boTables').replaceChildren();[2,3].forEach(z=>$('boTables').append(button(z+' inputs → '+2**z+' rows',z===n,()=>{n=z;drawTable()})));
+ $('boTruth').innerHTML=table((n===2?['A','B']:['A','B','C']).concat('F = AND'),rows,-1);}
+ drawTable();
+}
+function lessonGates(box){
+ const c=step('Interactive logic gates','<p>Toggle A and B, or choose a gate. The output updates immediately because these are <b>combinational</b> circuits, unlike flip-flops. Buffer and NOT use only A.</p><div id="boGates" class="bool-controls"></div><div id="boInputs" class="bool-controls"></div><div id="boDrawing"></div><div id="boResult" class="bool-formula"></div>');
+ box.append(c);
+ const t=step('Complete truth table','<div id="boGateTruth"></div>');box.append(t);
+ function paint(){
+  $('boGates').replaceChildren();gates.forEach(g=>$('boGates').append(button(g,g===gate,()=>{gate=g;paint()})));
+  $('boInputs').replaceChildren();$('boInputs').append(button('A = '+A,true,()=>{A=1-A;paint()}));
+  if(!['NOT','BUF'].includes(gate))$('boInputs').append(button('B = '+B,true,()=>{B=1-B;paint()}));
+  const v=gateEval(gate,A,B);
+  $('boDrawing').replaceChildren();$('boDrawing').append(drawCircuit(gate,A,B,v));
+  $('boResult').textContent='Output F = '+v;
+  const single=['NOT','BUF'].includes(gate),rows=[];
+  for(let a=0;a<2;a++)for(let b=0;b<(single?1:2);b++)rows.push(single?[a,gateEval(gate,a,0)]:[a,b,gateEval(gate,a,b)]);
+  $('boGateTruth').innerHTML=table(single?['A','F']:['A','B','F'],rows,single?A:(A*2+B));
+ }
+ paint();
+}
+function lessonTheorems(box){
+ const examples=[
+ ['Identity','A + 0 = A','A·1 = A',a=>a|0,a=>a&1],
+ ['Idempotence','A + A = A','A·A = A',a=>a|a,a=>a&a],
+ ['Complement','A + Ā = 1','A·Ā = 0',a=>a|(1-a),a=>a&(1-a)],
+ ['Absorption','A + A·B = A','A(A + B) = A',(a,b)=>a|(a&b),(a,b)=>a&(a|b)],
+ ['De Morgan','¬(A·B) = ¬A + ¬B','¬(A+B) = ¬A·¬B',(a,b)=>1-(a&b),(a,b)=>1-(a|b)]
+ ];
+ let idx=3;
+ const c=step('Prove the Boolean laws by experimenting','<p>Select a theorem, flip A and B, and check the values. The theorems allow circuits to be simplified without changing the truth table.</p><div class="bool-controls" id="boTheorems"></div><div class="bool-controls" id="boThInputs"></div><div id="boTheoremResult"></div>');
+ box.append(c);
+ function draw(){
+  $('boTheorems').replaceChildren();examples.forEach((e,i)=>$('boTheorems').append(button(e[0],i===idx,()=>{idx=i;draw()})));
+  $('boThInputs').replaceChildren();$('boThInputs').append(button('A = '+A,true,()=>{A=1-A;draw()}));$('boThInputs').append(button('B = '+B,true,()=>{B=1-B;draw()}));
+  const e=examples[idx],f=e[3](A,B),g=e[4](A,B);
+  $('boTheoremResult').innerHTML='<div class="bool-formula">'+e[1]+'</div><p>Left = '+f+' · Right = '+(idx===2?1:A)+' (complement) • '+e[2]+'</p><p>Try all four input combinations. Each identity remains valid.</p>';
+  if(idx===4)$('boTheoremResult').innerHTML='<div class="bool-formula">'+e[1]+'</div><p>Both sides = '+f+' (first identity)</p><div class="bool-formula">'+e[2]+'</div><p>Both sides = '+g+' (second identity)</p>';
+  if(idx===2)$('boTheoremResult').innerHTML='<div class="bool-formula">'+e[1]+'</div><p>Both sides = 1</p><div class="bool-formula">'+e[2]+'</div><p>Both sides = 0</p>';
+ }
+ draw();
+ const d=step('Simplification example from the Karnaugh slides','<p><b>F = BC + AC + AB + B</b></p><p>Since AB + B = B, remove AB. Since BC + B = B, remove BC. The simplified result is:</p><div class="bool-formula">F = AC + B</div><p>This uses the absorption law twice.</p>');box.append(d);
+}
+function lessonMinterms(box){
+ const c=step('Build the first canonical form (Sum of Products)','<p>For three inputs (A,B,C), each truth-table row corresponds to one <b>minterm</b>. An uncomplemented variable means 1, a complemented variable means 0. Click the output in any row to add or remove its minterm.</p><div id="boMintermTruth"></div><p id="boSop" class="bool-formula"></p>');
+ box.append(c);
+ let ones=[0,3,5,6];
+ function paint(){
+  let rows=[];for(let i=0;i<8;i++){let bits=i.toString(2).padStart(3,'0').split('').map(Number);rows.push([...bits,ones.includes(i)?1:0]);}
+  const holder=$('boMintermTruth');holder.replaceChildren();
+  const t=document.createElement('table');t.className='bool-table';
+  t.innerHTML='<thead><tr><th>A</th><th>B</th><th>C</th><th>F (tap)</th><th>Minterm</th></tr></thead>';
+  const tbody=document.createElement('tbody');
+  rows.forEach((row,i)=>{const tr=document.createElement('tr'),term=['A','B','C'].map((x,j)=>row[j]?x:x+'̅').join('·');row.slice(0,3).forEach(bit=>{const td=document.createElement('td');td.textContent=bit;tr.append(td)});
+   const td=document.createElement('td'),b=button(String(row[3]),!!row[3],()=>{ones=ones.includes(i)?ones.filter(x=>x!==i):[...ones,i].sort((a,b)=>a-b);paint()});td.append(b);tr.append(td);
+   const tt=document.createElement('td');tt.textContent=term;tr.append(tt);tbody.append(tr);
+  });t.append(tbody);holder.append(t);
+  $('boSop').textContent='F = '+(ones.length?ones.map(i=>['A','B','C'].map((x,j)=>((i>>(2-j))&1)?x:x+'̅').join('')).join(' + '):'0');
+ }
+ paint();
+ const note=step('Two canonical forms','<p>Your slides define <b>Sum of Products (SOP)</b> as the OR of minterms for which F=1, and <b>Product of Sums (POS)</b> as the AND of maxterms for which F=0. The slides focus on the first canonical form.</p>');box.append(note);
+}
+function qm(ones,dcs){
+ const targets=[...new Set(ones)].sort((a,b)=>a-b);
+ if(!targets.length)return {expr:'0',groups:[]};
+ if(targets.length===8)return {expr:'1',groups:[{pattern:'---',covers:targets}]};
+ let items=[...new Set([...ones,...dcs])].map(v=>({pattern:v.toString(2).padStart(3,'0'),covers:[v]})),primes=[];
+ const combine=(a,b)=>{let diff=0,out='';for(let i=0;i<3;i++){if(a[i]===b[i])out+=a[i];else if(a[i]==='-'||b[i]==='-')return null;else{diff++;out+='-';}}return diff===1?out:null};
+ while(items.length){
+  let used=new Set(),next=new Map();
+  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
+   const pat=combine(items[i].pattern,items[j].pattern);
+   if(pat){used.add(i);used.add(j);next.set(pat,{pattern:pat,covers:[...new Set([...items[i].covers,...items[j].covers])]});}
+  }
+  items.forEach((x,i)=>{if(!used.has(i))primes.push(x)});
+  if(!next.size)break;items=[...next.values()];
+ }
+ const unique=new Map(primes.map(x=>[x.pattern,x]));const options=[...unique.values()].map(x=>({pattern:x.pattern,covers:targets.filter(v=>x.pattern.split('').every((c,j)=>c==='-'||c===v.toString(2).padStart(3,'0')[j]))})).filter(x=>x.covers.length);
+ let best=null;
+ function search(start,selected,covered){
+  if(covered.size===targets.length){
+   let cost=selected.reduce((a,i)=>a+options[i].pattern.replaceAll('-','').length,0);
+   if(best===null||selected.length<best.selected.length||(selected.length===best.selected.length&&cost<best.cost))best={selected:[...selected],cost};
+   return;
+  }
+  if(best&&selected.length>=best.selected.length)return;
+  const un=targets.find(v=>!covered.has(v));
+  options.forEach((o,i)=>{if(i<start||!o.covers.includes(un))return;search(i+1,[...selected,i],new Set([...covered,...o.covers]));});
+ }
+ // Small 3-variable maps: exact enumeration of all prime implicant subsets (order independent).
+ for(let mask=1;mask<(1<<options.length);mask++){
+  const sel=options.filter((_,j)=>mask&(1<<j));
+  const covered=new Set(sel.flatMap(x=>x.covers));
+  if(targets.every(v=>covered.has(v))){
+   const cost=sel.reduce((a,x)=>a+x.pattern.replaceAll('-','').length,0);
+   if(best===null||sel.length<best.selected.length||(sel.length===best.selected.length&&cost<best.cost))best={selected:options.map((_,i)=>mask&(1<<i)?i:-1).filter(i=>i>=0),cost};
+  }
+ }
+ if(!best)return {expr:'0',groups:[]};
+ const chosen=best.selected.map(i=>options[i]);
+ const formula=p=>p==='---'?'1':p.split('').map((v,i)=>v==='-'?'':(['A','B','C'][i]+(v==='0'?'̅':''))).join('');
+ return {expr:chosen.map(x=>formula(x.pattern)).join(' + '),groups:chosen};
+}
+function lessonKmap(box){
+ const c=step('Interactive Karnaugh map (3 inputs)','<p>The 3-variable map has <b>8 cells</b>. Columns use <b>Gray order 00, 01, 11, 10</b>: adjacent cells differ in only one input bit. Tap a cell to cycle <b>0 → 1 → X</b> (don’t-care).</p><div id="boKmap" class="bool-kgrid"></div><div id="boKbuttons" class="bool-controls"></div><p id="boKoutput" class="bool-formula"></p><p id="boKdetails" class="bool-note"></p>');
+ box.append(c);
+ const key=['00','01','11','10'];let values=[0,1,0,1,0,1,0,1];
+ // row is A, column is BC in Gray order
+ const index=(r,c)=>(r<<2)|parseInt(key[c],2);
+ function renderMap(){
+  const grid=$('boKmap');grid.replaceChildren();
+  const label=t=>{const e=document.createElement('div');e.className='klab';e.textContent=t;grid.append(e)};
+  label('A/BC');key.forEach(label);
+  for(let r=0;r<2;r++){label(String(r));for(let j=0;j<4;j++){
+    const k=index(r,j),v=values[k],b=button(v===2?'X':String(v),v===1,()=>{values[k]=(values[k]+1)%3;renderMap()});b.className=v===2?'dc':v===1?'on':'';b.title='A='+r+' BC='+key[j]+' (minterm '+k+')';grid.append(b);
+  }}
+  const ones=values.flatMap((v,i)=>v===1?[i]:[]),dc=values.flatMap((v,i)=>v===2?[i]:[]);
+  const res=qm(ones,dc);
+  $('boKoutput').textContent='F = '+res.expr;
+  $('boKdetails').textContent='Minterms: '+(ones.length?ones.join(', '):'none')+' · Don’t-cares: '+(dc.length?dc.join(', '):'none')+' · Groups: '+res.groups.map(g=>'{'+g.covers.join(',')+'}').join(' ').concat('. Maximal power-of-two groups are derived automatically. Adjacent edge cells wrap around.');
+ }
+ const controls=$('boKbuttons');controls.append(button('Example: F = C',false,()=>{values=Array.from({length:8},(_,i)=>i%2?1:0);renderMap()}));
+ controls.append(button('Example: F = AB + C',false,()=>{values=Array.from({length:8},(_,i)=>((i&1)||((i&6)===6))?1:0);renderMap()}));
+ controls.append(button('Reset (all 0)',false,()=>{values=Array(8).fill(0);renderMap()}));
+ renderMap();
+ const e=step('Grouping rules from the slides','<p>Group adjacent 1s in sizes <b>1, 2, 4, 8…</b>. Prefer the largest groups and as few groups as possible. Groups can overlap and can wrap across opposite edges. An <b>X</b> may be included to obtain larger groups, but a group consisting only of X is not useful.</p>');box.append(e);
+ const application=step('Four-key security lock example (from the course)','<p>A security lock opens when at least two of four keys A, B, C and D are used. However, A and D cannot be used together. Thus the A=D=1 combinations are <b>impossible</b> and are shown as <b>X</b> (don’t-care) in the truth table / Karnaugh map. This lesson uses a 3-variable interactive editor to practise the same grouping method.</p>');box.append(application);
+}
+function renderQuiz(i){const q=qa[i];$('boolQuestion').textContent=q[0];$('boolChoices').replaceChildren();$('boolFeedback').textContent='';q[1].forEach((v,n)=>$('boolChoices').append(button(v,false,()=>{$('boolFeedback').textContent=(n===q[2]?'✓ Correct. ':'Not quite. ')+q[3];$('boolFeedback').style.color=n===q[2]?'#75f4db':'#ffd37b'})));}
+function render(i){
+ current=i;
+ $('boolKicker').textContent='CHAPTER 02 / LESSON 0'+(i+1);
+ $('boolTitle').textContent=names[i];$('boolSubtitle').textContent=details[i];
+ $('boolTabs').replaceChildren();names.forEach((name,j)=>$('boolTabs').append(button((j+1)+'. '+name,i===j,()=>window.electronicsBooleanNavigate('boolean-'+j))));
+ $('boolContent').replaceChildren();[lessonVariables,lessonGates,lessonTheorems,lessonMinterms,lessonKmap][i]($('boolContent'));
+ renderQuiz(i);
+ const done=window.electronicsBooleanProgress?.get()?.[i]||false;
+ $('boolComplete').textContent=done?'✓ Lesson completed':'✓ Mark lesson complete';$('boolComplete').classList.toggle('done',done);
+ $('boolPrev').disabled=i===0;$('boolNext').textContent=i===4?'Back to chapter →':'Next lesson →';
+}
+$('boolComplete').onclick=()=>{const p=window.electronicsBooleanProgress;if(!p)return;p.set(current,!p.get()[current]);render(current)};
+$('boolPrev').onclick=()=>window.electronicsBooleanNavigate('boolean-'+Math.max(0,current-1));
+$('boolNext').onclick=()=>window.electronicsBooleanNavigate(current===4?'boolean':'boolean-'+(current+1));
+const cards=$('booleanLessonCards');names.forEach((name,i)=>{const card=document.createElement('div');card.className='chapter-lesson-card';const logo=document.createElement('div');logo.className='chapter-symbol';logo.textContent=['01','∧','≡','Σ','K'][i];const info=document.createElement('div'),title=document.createElement('strong');title.textContent='Lesson 0'+(i+1)+' — '+name;const p=document.createElement('p');p.textContent=details[i];info.append(title,p);const open=button('Open lesson →',false,()=>window.electronicsBooleanNavigate('boolean-'+i));open.className='course-cta';card.append(logo,info,open);cards.append(card);});
+window.electronicsBooleanLesson=render;
 })();
 </script>
 </body>
