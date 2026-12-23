@@ -189,6 +189,33 @@
 .bool-input{background:#0d192d;border:1px solid #435b77;border-radius:9px;color:#eaf5ff;padding:10px;width:100%;font:700 13px ui-monospace,monospace}
 .bool-feedback{font-size:13px;margin:8px 0;color:#80f4dd}
 @media(max-width:600px){.bool-card{padding:14px}.bool-kgrid{gap:3px;grid-template-columns:33px repeat(4,minmax(0,1fr))}.bool-kgrid button,.bool-kgrid .klab{min-height:45px;font-size:13px}.bool-controls button{padding:9px}}
+
+/* Combinational systems interactive chapter */
+#combiChapterView[hidden],#combiLessonView[hidden]{display:none!important}
+.cs-page{max-width:1120px}
+.cs-panel{background:#172744;border:1px solid #344b69;border-radius:17px;padding:19px;margin:15px 0}
+.cs-panel h3{margin:0 0 10px;font-size:17px}
+.cs-panel p{color:#b7cce4;font-size:13px;line-height:1.7}
+.cs-controls{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}
+.cs-controls button{border:1px solid #4b6380;background:#263852;color:#dbeafa;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.cs-controls button.active{background:#1c594d;border-color:#51e0cb;color:#a2ffed}
+.cs-formula{color:#6af2d9;font:800 clamp(17px,3vw,27px) ui-monospace,monospace;margin:12px 0;overflow-wrap:anywhere}
+.cs-outputs{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.cs-output{min-width:112px;background:#0f3040;border:1px solid #346b77;border-radius:13px;padding:15px;text-align:center}
+.cs-output small{display:block;color:#a9c7e1;font-size:11px;margin-bottom:6px}
+.cs-output strong{color:#73f4df;font:900 34px ui-monospace,monospace}
+.cs-table{border-collapse:collapse;width:100%;text-align:center;margin:12px 0;font-family:ui-monospace,monospace}
+.cs-table th,.cs-table td{border:1px solid #3d5270;padding:9px 5px;font-size:12px}
+.cs-table th{background:#1c304a;color:#a8c2e0}
+.cs-table tr.active td{background:#21584f;color:#b3ffe7}
+.cs-schematic{width:100%;max-width:660px;height:auto;display:block;margin:12px auto;background:#0b192f;border-radius:12px;border:1px solid #384d6c}
+.cs-legend{color:#aac1da;font-size:12px;line-height:1.7}
+.cs-legend strong{color:#7bf6df}
+.cs-input{background:#0d192d;border:1px solid #465c7a;border-radius:10px;color:#eef7ff;padding:10px;font:750 15px ui-monospace,monospace;width:100%;max-width:210px}
+.cs-seven{width:160px;height:260px;display:block;filter:drop-shadow(0 8px 17px #0005)}
+.cs-columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.cs-feedback{min-height:20px;color:#78f4d9;font-size:13px}
+@media(max-width:680px){.cs-columns{grid-template-columns:1fr}.cs-panel{padding:14px}.cs-output{min-width:85px}.cs-table th,.cs-table td{padding:7px 3px}}
 </style>
 </head>
 <body>
@@ -216,6 +243,15 @@
         <button class="lesson-button" type="button" data-boolean-lesson="2"><span class="lesson-dot"></span> Boolean theorems</button>
         <button class="lesson-button" type="button" data-boolean-lesson="3"><span class="lesson-dot"></span> Minterms &amp; SOP</button>
         <button class="lesson-button" type="button" data-boolean-lesson="4"><span class="lesson-dot"></span> Karnaugh maps</button>
+      </div>
+      <div class="chapter-heading"><button class="chapter-button" id="combiChapterNav" type="button"><span class="side-icon">⊞</span> Combinational Systems</button><button class="chapter-expand" type="button" data-stack="combiLessonStack" aria-label="Expand or collapse Combinational Systems" aria-controls="combiLessonStack" aria-expanded="false"><span class="chapter-chevron">›</span></button></div>
+      <div class="lesson-stack" id="combiLessonStack" hidden>
+        <button class="lesson-button" data-combi-lesson="0" type="button"><span class="lesson-dot"></span> Circuit basics</button>
+        <button class="lesson-button" data-combi-lesson="1" type="button"><span class="lesson-dot"></span> Half-adder</button>
+        <button class="lesson-button" data-combi-lesson="2" type="button"><span class="lesson-dot"></span> Full-adder</button>
+        <button class="lesson-button" data-combi-lesson="3" type="button"><span class="lesson-dot"></span> 1-bit comparator</button>
+        <button class="lesson-button" data-combi-lesson="4" type="button"><span class="lesson-dot"></span> Multiplexers</button>
+        <button class="lesson-button" data-combi-lesson="5" type="button"><span class="lesson-dot"></span> Transcoders &amp; 7-segment</button>
       </div>
       <div class="chapter-heading"><button class="chapter-button" id="flipFlopsNav" type="button"><span class="side-icon">◈</span> Flip-Flops</button><button class="chapter-expand" type="button" data-stack="flipLessonStack" aria-label="Expand or collapse Flip-Flops" aria-controls="flipLessonStack" aria-expanded="false"><span class="chapter-chevron">›</span></button></div>
       <div class="lesson-stack" id="flipLessonStack" hidden>
@@ -246,13 +282,14 @@
       <div class="course-card featured-card" style="margin-bottom:20px"><small>Chapter 01 · 6 interactive lessons · Based on Conversion_bases (Parts 1 &amp; 2)</small><h2>₁₀ Conversion Between Bases &amp; Number Representation</h2><p>Binary, decimal, octal and hexadecimal; positional weights; conversions; BCD and Gray code; binary addition; signed representations; and overflow.</p><button class="course-cta" id="startBases" type="button">Start Chapter 1 →</button></div>
       <div class="page-grid">
         <div class="course-card featured-card">
-          <small>Chapter 03 · 2 lessons</small><h2>◈ Flip-Flops</h2><p>Discover how digital circuits remember a bit. Explore the JK flip-flop and the D (data) flip-flop using animated, interactive simulations.</p>
+          <small>Chapter 04 · 2 lessons</small><h2>◈ Flip-Flops</h2><p>Discover how digital circuits remember a bit. Explore the JK flip-flop and the D (data) flip-flop using animated, interactive simulations.</p>
           <button class="course-cta" id="startChapter" type="button">Explore Flip-Flops →</button>
         </div>
-        <div class="course-card"><small>Your progress</small><h2 id="progressNumber">0 of 17</h2><p>Lessons completed</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressLabel">0% complete</small></div>
+        <div class="course-card"><small>Your progress</small><h2 id="progressNumber">0 of 23</h2><p>Lessons completed</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressLabel">0% complete</small></div>
       </div>
       <div class="course-card" style="margin-top:19px"><small>Chapter 02 · 5 lessons · Sources: Boolean Algebra Part 1 &amp; Karnaugh Table Part 2</small><h2>∧ Boolean Algebra &amp; Logic Functions</h2><p>Experiment with logic gates, build truth tables, use Boolean identities, construct canonical forms, and simplify with interactive Karnaugh maps.</p><button class="course-cta" id="startBoolean" type="button">Explore Boolean Algebra →</button></div>
-      <div class="course-card" style="margin-top:19px"><small>Chapter 04 · 4 lessons · Source: Diode.pptx</small><h2>▷ Diode</h2><p>Understand anode and cathode, forward and reverse bias, current–voltage characteristics, equivalent models, half-wave rectification, and applications with live interactive experiments.</p><button class="course-cta" id="startDiode" type="button">Explore Diode →</button></div>
+      <div class="course-card" style="margin-top:19px"><small>Chapter 03 · 6 interactive lessons · Source: Combinational Systems.pptx</small><h2>⊞ Combinational Systems</h2><p>Explore logic that reacts instantly to inputs: half-adders, full-adders, one-bit comparators, multiplexers, transcoders and seven-segment displays.</p><button class="course-cta" id="startCombi" type="button">Explore Combinational Systems →</button></div>
+      <div class="course-card" style="margin-top:19px"><small>Chapter 05 · 4 lessons · Source: Diode.pptx</small><h2>▷ Diode</h2><p>Understand anode and cathode, forward and reverse bias, current–voltage characteristics, equivalent models, half-wave rectification, and applications with live interactive experiments.</p><button class="course-cta" id="startDiode" type="button">Explore Diode →</button></div>
       <div id="addedOverviewChapters"></div>
     </section>
 
@@ -292,22 +329,39 @@
  <div class="bool-card"><h3>Knowledge check</h3><p id="boolQuestion"></p><div class="bool-controls" id="boolChoices"></div><p id="boolFeedback" class="bool-feedback" aria-live="polite"></p></div>
  <div style="display:flex;gap:10px;justify-content:space-between"><button class="btn-secondary" id="boolPrev" type="button">← Previous</button><button class="btn-primary" id="boolNext" type="button">Next lesson →</button></div>
 </section>
+
+<section class="course-page cs-page" id="combiChapterView" hidden>
+  <p class="intro-kicker">Chapter 03 · Digital combinational systems</p>
+  <h1 class="page-title">Combinational <span style="color:#5eead8">Systems</span></h1>
+  <p class="page-subtitle">Based on your 2025–2026 chapter slides. Every output depends only on present inputs, without storing previous state. Discover the components by experimenting.</p>
+  <div id="combiCards"></div>
+</section>
+<section class="course-page cs-page" id="combiLessonView" hidden>
+  <div class="lesson-toolbar"><span class="lesson-kicker" id="csKicker">CHAPTER 03 / LESSON 01</span><button class="complete-button" id="csComplete" type="button">✓ Mark lesson complete</button></div>
+  <p class="intro-kicker">Digital electronics · Live simulation</p>
+  <h1 class="page-title" id="csTitle">Combinational circuits</h1>
+  <p class="page-subtitle" id="csDescription"></p>
+  <div class="cs-controls" id="csTabs"></div>
+  <div id="csContent"></div>
+  <div class="cs-panel"><h3>Check your understanding</h3><p id="csQuestion"></p><div class="cs-controls" id="csQuiz"></div><p class="cs-feedback" id="csFeedback" aria-live="polite"></p></div>
+  <div style="display:flex;gap:10px;justify-content:space-between"><button class="btn-secondary" id="csPrevious" type="button">← Previous</button><button class="btn-primary" id="csNext" type="button">Next lesson →</button></div>
+</section>
     <section class="course-page" id="chapterView" hidden>
-      <p class="intro-kicker">Chapter 03 · Sequential logic</p><h1 class="page-title">Flip-Flops</h1>
+      <p class="intro-kicker">Chapter 04 · Sequential logic</p><h1 class="page-title">Flip-Flops</h1>
       <p class="page-subtitle">Flip-flops are circuits that can remember one bit. Explore what determines their state and when that state changes.</p>
       <div class="course-card"><small>Lesson 01 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">JK</div><div><strong>JK Flip-Flop</strong><p>Hold, Reset, Set, Toggle · Timing waveforms · Live clock</p></div><button type="button" class="course-cta" id="openJK">Open lesson →</button></div></div>
       <div class="course-card" style="margin-top:18px"><small>Lesson 02 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">D</div><div><strong>D Flip-Flop</strong><p>Data input D · Rising-edge capture · Live Q and Q̅ · Timing diagram</p></div><button type="button" class="course-cta" id="openD">Open lesson →</button></div></div>
     </section>
 
 <section class="course-page di-page" id="diodeChapterView" hidden>
-<p class="intro-kicker">Chapter 04 · Semiconductor devices</p>
+<p class="intro-kicker">Chapter 05 · Semiconductor devices</p>
 <h1 class="page-title">Diode</h1>
 <p class="page-subtitle">Learn from your uploaded <b>Diode.pptx</b> through animations, experiments and small challenges. A diode conducts mainly in one direction and blocks in the other.</p>
 <div class="di-box"><h3>Chapter map</h3><p class="di-muted">Follow the lessons in order, or pick a topic to explore.</p>
 <div id="diodeLessonCards"></div></div>
 </section>
 <section class="course-page di-page" id="diodeLessonView" hidden>
- <div class="lesson-toolbar"><span class="lesson-kicker" id="diodeKicker">CHAPTER 04 · LESSON 01</span><button id="diodeComplete" class="complete-button" type="button">✓ Mark lesson complete</button></div>
+ <div class="lesson-toolbar"><span class="lesson-kicker" id="diodeKicker">CHAPTER 05 · LESSON 01</span><button id="diodeComplete" class="complete-button" type="button">✓ Mark lesson complete</button></div>
  <p class="intro-kicker">Electronic components · Animated lesson</p>
  <h1 class="page-title" id="diodeTitle">Diode basics</h1>
  <p class="page-subtitle" id="diodeSubtitle"></p>
@@ -320,7 +374,7 @@
 
 
 <section class="wrapper d-lesson" id="dLessonView" hidden>
-  <div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 03 &nbsp; / &nbsp; LESSON 02</div><button id="dCompleteLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
+  <div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 04 &nbsp; / &nbsp; LESSON 02</div><button id="dCompleteLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
   <section class="hero">
     <div>
       <p class="eyebrow">Digital electronics made visual</p>
@@ -408,7 +462,7 @@
 </section>
 
 <div class="wrapper" id="jkLessonView">
-<div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 03 &nbsp; / &nbsp; LESSON 01</div><button id="completeLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
+<div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 04 &nbsp; / &nbsp; LESSON 01</div><button id="completeLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
   <header class="topbar">
     <div class="brand"><div class="brandmark" aria-hidden="true">⌁</div> LOGIC <span style="color:#4a617d">/</span> LAB</div>
     <div class="tag">100% interactive · Works offline</div>
@@ -628,15 +682,15 @@
   'use strict';
   const $=s=>document.getElementById(s);
   const storageKey='electronics_academy_v1';
-  const fallback={completed:false,dCompleted:false,diodeCompleted:[false,false,false,false],basesCompleted:[false,false,false,false,false,false],booleanCompleted:[false,false,false,false,false],chapters:[]};
+  const fallback={completed:false,dCompleted:false,diodeCompleted:[false,false,false,false],basesCompleted:[false,false,false,false,false,false],booleanCompleted:[false,false,false,false,false],combiCompleted:[false,false,false,false,false,false],chapters:[]};
   let state=fallback;
-  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object')state={completed:!!saved.completed,dCompleted:!!saved.dCompleted,diodeCompleted:Array.isArray(saved.diodeCompleted)?[0,1,2,3].map(i=>!!saved.diodeCompleted[i]):[false,false,false,false],basesCompleted:Array.isArray(saved.basesCompleted)?[0,1,2,3,4,5].map(i=>!!saved.basesCompleted[i]):[false,false,false,false,false,false],booleanCompleted:Array.isArray(saved.booleanCompleted)?[0,1,2,3,4].map(i=>!!saved.booleanCompleted[i]):[false,false,false,false,false],chapters:Array.isArray(saved.chapters)?saved.chapters.filter(c=>c&&typeof c.title==='string').slice(0,40):[]};}catch(e){}
+  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object')state={completed:!!saved.completed,dCompleted:!!saved.dCompleted,diodeCompleted:Array.isArray(saved.diodeCompleted)?[0,1,2,3].map(i=>!!saved.diodeCompleted[i]):[false,false,false,false],basesCompleted:Array.isArray(saved.basesCompleted)?[0,1,2,3,4,5].map(i=>!!saved.basesCompleted[i]):[false,false,false,false,false,false],booleanCompleted:Array.isArray(saved.booleanCompleted)?[0,1,2,3,4].map(i=>!!saved.booleanCompleted[i]):[false,false,false,false,false],combiCompleted:Array.isArray(saved.combiCompleted)?[0,1,2,3,4,5].map(i=>!!saved.combiCompleted[i]):[false,false,false,false,false,false],chapters:Array.isArray(saved.chapters)?saved.chapters.filter(c=>c&&typeof c.title==='string').slice(0,40):[]};}catch(e){}
   const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}};
   const clean=s=>String(s||'').trim().slice(0,65);
-  const views=['overviewView','chapterView','customChapterView','jkLessonView','dLessonView','diodeChapterView','diodeLessonView','basesChapterView','basesLessonView','booleanChapterView','booleanLessonView'];
+  const views=['overviewView','chapterView','customChapterView','jkLessonView','dLessonView','diodeChapterView','diodeLessonView','basesChapterView','basesLessonView','booleanChapterView','booleanLessonView','combiChapterView','combiLessonView'];
   let selected='jk';
   const closeMenu=()=>{$('courseSidebar').classList.remove('open')};
-  const progress=()=>{const n=Number(state.completed)+Number(state.dCompleted)+state.diodeCompleted.filter(Boolean).length+state.basesCompleted.filter(Boolean).length+state.booleanCompleted.filter(Boolean).length,pct=Math.round(n/17*100);$('progressNumber').textContent=n+' of 17';$('progressFill').style.width=pct+'%';$('progressLabel').textContent=pct+'% complete';$('completeLesson').textContent=state.completed?'✓ Lesson completed':'✓ Mark lesson complete';$('completeLesson').classList.toggle('done',state.completed);$('dCompleteLesson').textContent=state.dCompleted?'✓ Lesson completed':'✓ Mark lesson complete';$('dCompleteLesson').classList.toggle('done',state.dCompleted) };
+  const progress=()=>{const n=Number(state.completed)+Number(state.dCompleted)+state.diodeCompleted.filter(Boolean).length+state.basesCompleted.filter(Boolean).length+state.booleanCompleted.filter(Boolean).length+state.combiCompleted.filter(Boolean).length,pct=Math.round(n/23*100);$('progressNumber').textContent=n+' of 23';$('progressFill').style.width=pct+'%';$('progressLabel').textContent=pct+'% complete';$('completeLesson').textContent=state.completed?'✓ Lesson completed':'✓ Mark lesson complete';$('completeLesson').classList.toggle('done',state.completed);$('dCompleteLesson').textContent=state.dCompleted?'✓ Lesson completed':'✓ Mark lesson complete';$('dCompleteLesson').classList.toggle('done',state.dCompleted) };
   const crumbs=(parts)=>{
     const b=$('breadcrumbs');b.replaceChildren();
     const make=(text,route)=>{const node=document.createElement(route?'a':'b');node.textContent=text;if(route){node.href='#'+route;node.addEventListener('click',e=>{e.preventDefault();show(route)})}return node};
@@ -644,7 +698,7 @@
     for(let i=0;i<parts.length;i++){const sp=document.createElement('span');sp.className='crumb-separator';sp.textContent='/';b.append(sp);b.append(make(parts[i][0],parts[i][1]));}
   };
   function show(route){
-    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&actual!=='bases'&&actual!=='boolean'&&!/^boolean-[0-4]$/.test(actual)&&!/^bases-[0-5]$/.test(actual)&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
+    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&actual!=='bases'&&actual!=='boolean'&&actual!=='combi'&&!/^combi-[0-5]$/.test(actual)&&!/^boolean-[0-4]$/.test(actual)&&!/^bases-[0-5]$/.test(actual)&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
     if(actual.startsWith('custom-')&&!state.chapters.some(c=>c.id===actual.slice(7)))actual='overview';
     selected=actual;
     for(const id of views)$(id).hidden=true;
@@ -655,6 +709,8 @@
     $('diodeChapterNav').classList.toggle('active',actual==='diode');
     $('basesChapterNav').classList.toggle('active',actual==='bases');
     $('booleanChapterNav').classList.toggle('active',actual==='boolean');
+    $('combiChapterNav').classList.toggle('active',actual==='combi');
+    document.querySelectorAll('[data-combi-lesson]').forEach(b=>b.classList.toggle('active',actual==='combi-'+b.dataset.combiLesson));
     document.querySelectorAll('[data-boolean-lesson]').forEach(b=>b.classList.toggle('active',actual==='boolean-'+b.dataset.booleanLesson));
     document.querySelectorAll('[data-bases-lesson]').forEach(b=>b.classList.toggle('active',actual==='bases-'+b.dataset.basesLesson));
     document.querySelectorAll('[data-diode-lesson]').forEach(b=>b.classList.toggle('active',actual==='diode-'+b.dataset.diodeLesson));
@@ -662,6 +718,8 @@
     if(actual==='overview'){$('overviewView').hidden=false;crumbs([]);}
     else if(actual==='bases'){$('basesChapterView').hidden=false;crumbs([['Conversion Between Bases',null]]);}
     else if(actual==='boolean'){$('booleanChapterView').hidden=false;crumbs([['Boolean Algebra',null]]);}
+    else if(actual==='combi'){$('combiChapterView').hidden=false;crumbs([['Combinational Systems',null]]);}
+    else if(/^combi-[0-5]$/.test(actual)){$('combiLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsCombiLesson?.(i);crumbs([['Combinational Systems','combi'],[['Circuit basics','Half-adder','Full-adder','1-bit comparator','Multiplexers','Transcoders & 7-segment'][i],null]]);}
     else if(/^boolean-[0-4]$/.test(actual)){$('booleanLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsBooleanLesson?.(i);crumbs([['Boolean Algebra','boolean'],[['Boolean variables','Logic gates','Boolean theorems','Minterms & SOP','Karnaugh maps'][i],null]]);}
     else if(/^bases-[0-5]$/.test(actual)){$('basesLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsBasesLesson?.(i);crumbs([['Conversion Between Bases','bases'],[['Number systems','Base conversion','BCD & Gray code','Binary addition','Negative numbers','Carry & overflow'][i],null]]);}
     else if(actual==='flipflops'){$('chapterView').hidden=false;crumbs([['Flip-Flops',null]]);}
@@ -708,6 +766,9 @@
   $('diodeChapterNav').onclick=()=>show('diode');
   $('basesChapterNav').onclick=()=>show('bases');
   $('booleanChapterNav').onclick=()=>show('boolean');
+  $('combiChapterNav').onclick=()=>show('combi');
+  $('startCombi').onclick=()=>show('combi');
+  document.querySelectorAll('[data-combi-lesson]').forEach(b=>b.onclick=()=>show('combi-'+b.dataset.combiLesson));
   $('startBoolean').onclick=()=>show('boolean');
   document.querySelectorAll('[data-boolean-lesson]').forEach(b=>b.onclick=()=>show('boolean-'+b.dataset.booleanLesson));
   // The chevron is its own real, touch-friendly control: it toggles the lesson list without navigating.
@@ -728,6 +789,7 @@
   window.electronicsDiodeNavigate=show;
   window.electronicsBasesNavigate=show;
   window.electronicsBooleanNavigate=show;
+  window.electronicsCombiNavigate=show;
   $('startChapter').onclick=()=>show('flipflops');$('openJK').onclick=()=>show('jk');$('openD').onclick=()=>show('d');
   $('mobileMenu').onclick=()=>{$('courseSidebar').classList.toggle('open')};
   $('completeLesson').onclick=()=>{state.completed=!state.completed;save();progress()};
@@ -735,6 +797,7 @@
   window.electronicsDiodeProgress={get:()=>state.diodeCompleted,set:(i,v)=>{state.diodeCompleted[i]=v;save();progress()}};
   window.electronicsBasesProgress={get:()=>state.basesCompleted,set:(i,v)=>{state.basesCompleted[i]=v;save();progress()}};
   window.electronicsBooleanProgress={get:()=>state.booleanCompleted,set:(i,v)=>{state.booleanCompleted[i]=v;save();progress()}};
+  window.electronicsCombiProgress={get:()=>state.combiCompleted,set:(i,v)=>{state.combiCompleted[i]=v;save();progress()}};
   window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
   renderCustom();progress();show(location.hash.slice(1)||'overview');
 })();
@@ -982,7 +1045,7 @@ function renderRectifier(){
 }
 function render(i){
  state.lesson=i;
- $('diodeKicker').textContent='CHAPTER 04 / LESSON 0'+(i+1);
+ $('diodeKicker').textContent='CHAPTER 05 / LESSON 0'+(i+1);
  $('diodeTitle').textContent=titles[i];$('diodeSubtitle').textContent=subtitles[i];
  const tabs=$('diodeLessonTabs');tabs.replaceChildren();
  titles.forEach((name,n)=>tabs.append(btn((n+1)+'. '+name,()=>window.electronicsDiodeNavigate('diode-'+n),i===n)));
@@ -1366,6 +1429,132 @@ $('boolPrev').onclick=()=>window.electronicsBooleanNavigate('boolean-'+Math.max(
 $('boolNext').onclick=()=>window.electronicsBooleanNavigate(current===4?'boolean':'boolean-'+(current+1));
 const cards=$('booleanLessonCards');names.forEach((name,i)=>{const card=document.createElement('div');card.className='chapter-lesson-card';const logo=document.createElement('div');logo.className='chapter-symbol';logo.textContent=['01','∧','≡','Σ','K'][i];const info=document.createElement('div'),title=document.createElement('strong');title.textContent='Lesson 0'+(i+1)+' — '+name;const p=document.createElement('p');p.textContent=details[i];info.append(title,p);const open=button('Open lesson →',false,()=>window.electronicsBooleanNavigate('boolean-'+i));open.className='course-cta';card.append(logo,info,open);cards.append(card);});
 window.electronicsBooleanLesson=render;
+})();
+</script>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['Circuit basics','Half-adder','Full-adder','1-bit comparator','Multiplexers','Transcoders & 7-segment'];
+const descriptions=[
+ 'Combinational outputs depend only on current inputs—not previous states. Compare with a flip-flop.',
+ 'Add two one-bit values A and B and observe the sum S and carry R.',
+ 'Add A, B and carry-in Rᵢ₋₁. Observe the sum and carry-out changing live.',
+ 'Compare two one-bit numbers and see the three outputs: greater, equal and less.',
+ 'Select one information input with selector bits. Try 2-to-1, 4-to-1 and 8-to-1 multiplexers.',
+ 'Convert binary to Gray and select digits on a real-time seven-segment display.'
+];
+const quiz=[
+ ['Does a combinational circuit need a clock to remember a previous output?',['Yes','No'],1,'A combinational circuit has no stored state. Its outputs depend on current inputs.'],
+ ['If A=1 and B=1, what is the half-adder output S,R?',['S=0, R=1','S=1, R=0','S=1, R=1'],0,'1 + 1 = 10₂, so S=0 and R=1.'],
+ ['In a full-adder, what is 1 + 1 + 1?',['S=1, carry=1','S=0, carry=1','S=1, carry=0'],0,'1+1+1 = 3 = 11₂.'],
+ ['Which comparator output is 1 for A=0, B=1?',['fₛ (greater)','fₑ (equal)','fᵢ (less)'],2,'0 is less than 1, so fᵢ=1.'],
+ ['How many selector bits are needed for an 8-to-1 multiplexer?',['2','3','8'],1,'2³ = 8 choices require three selector bits.'],
+ ['For a common-cathode seven-segment display, which voltage level lights a segment?',['High (1)','Low (0)'],0,'Common cathode segments are active-high; common anode segments are active-low.']
+];
+let current=0,A=0,B=0,C=0,muxSize=4,muxData=[0,1,1,0,1,0,0,1],muxSelect=2,seven=5,common='cathode',binary=13;
+const button=(label,click,active=false)=>{const e=document.createElement('button');e.type='button';e.textContent=label;e.className=active?'active':'';e.onclick=click;return e};
+const panel=(title,intro)=>{const d=document.createElement('section');d.className='cs-panel';const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=intro;d.append(h,p);return d};
+const formula=(str)=>{const el=document.createElement('div');el.className='cs-formula';el.textContent=str;return el};
+const output=(name,val)=>{const el=document.createElement('div');el.className='cs-output';el.innerHTML='<small>'+name+'</small><strong>'+val+'</strong>';return el};
+const table=(headers,rows,selected)=>{const el=document.createElement('table');el.className='cs-table';el.innerHTML='<thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead>';const body=document.createElement('tbody');rows.forEach((row,i)=>{const r=document.createElement('tr');if(i===selected)r.className='active';row.forEach(x=>{const td=document.createElement('td');td.textContent=x;r.append(td)});body.append(r)});el.append(body);return el};
+function circuit(title,inputs,outputs){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 650 275');svg.setAttribute('class','cs-schematic');svg.setAttribute('role','img');svg.setAttribute('aria-label',title+' block schematic');
+ const add=(tag,props,txt)=>{const node=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(props).forEach(([k,v])=>node.setAttribute(k,String(v)));if(txt!=null)node.textContent=txt;svg.append(node);return node};
+ add('rect',{x:214,y:30,width:215,height:215,rx:19,fill:'#1b2d4b',stroke:'#8297cf','stroke-width':3});
+ add('text',{x:322,y:125,'text-anchor':'middle',fill:'#f3f8ff','font-size':28,'font-weight':900},title);
+ add('text',{x:322,y:154,'text-anchor':'middle',fill:'#a7bddc','font-size':12},'COMBINATIONAL LOGIC');
+ inputs.forEach(([name,value],i)=>{const y=66+i*(160/Math.max(1,inputs.length-1));add('line',{x1:77,y1:y,x2:214,y2:y,stroke:value?'#65efd8':'#607591','stroke-width':5});add('text',{x:14,y:y-12,fill:'#c8dcf1','font-size':15},name+'='+value)});
+ outputs.forEach(([name,value],i)=>{const y=66+i*(160/Math.max(1,outputs.length-1));add('line',{x1:429,y1:y,x2:567,y2:y,stroke:value?'#65efd8':'#607591','stroke-width':5});add('circle',{cx:575,cy:y,r:18,fill:value?'#64e9d7':'#21374d',stroke:'#a0bfd5','stroke-width':2});add('text',{x:575,y:y+6,'text-anchor':'middle',fill:value?'#052d32':'#edf6ff','font-size':18,'font-weight':900},String(value));add('text',{x:506,y:y-13,fill:'#cadaf0','font-size':15},name)});
+ return svg;
+}
+function lessonBasics(host){
+ const p=panel('Input → logic → output','Unlike a sequential circuit, a combinational circuit computes F(inputs) without remembering earlier values. Toggle the two inputs: the output changes immediately. This example is F = A·B.');
+ const inputs=document.createElement('div');inputs.className='cs-controls';const drawing=document.createElement('div'),result=document.createElement('div');
+ p.append(inputs,drawing,result);host.append(p);
+ function paint(){inputs.replaceChildren();inputs.append(button('A = '+A,()=>{A^=1;paint()},!!A),button('B = '+B,()=>{B^=1;paint()},!!B));drawing.replaceChildren();drawing.append(circuit('AND',[['A',A],['B',B]],[['F',A&B]]));result.replaceChildren();result.append(formula('F = A · B = '+(A&B)))}
+ paint();
+ const p2=panel('Why the output is different from a flip-flop','There is no clock and no memory element here. A full-adder, comparator, multiplexer, and transcoder are all examples of combinational systems.');host.append(p2);
+}
+function addition(host,full){
+ const p=panel(full?'Full-adder — three input bits':'Half-adder — two input bits',full?'Inputs: A, B and previous carry Rᵢ₋₁. S = A ⊕ B ⊕ Rᵢ₋₁ and Rᵢ = AB + Rᵢ₋₁(A ⊕ B).':'The half-adder produces sum S = A ⊕ B and carry R = A·B. The carry signals when 1+1 produces 10₂.');
+ const inputs=document.createElement('div');inputs.className='cs-controls';const drawing=document.createElement('div'),outs=document.createElement('div');outs.className='cs-outputs';const explain=document.createElement('div');
+ p.append(inputs,drawing,outs,explain);host.append(p);
+ const tb=panel('Complete truth table','The highlighted row matches the current switch values.');const t=document.createElement('div');tb.append(t);host.append(tb);
+ function calc(a,b,c){return [(a^b^c),(a&b)|(c&(a^b))]}
+ function paint(){
+   inputs.replaceChildren();inputs.append(button('A = '+A,()=>{A^=1;paint()},!!A),button('B = '+B,()=>{B^=1;paint()},!!B));
+   if(full)inputs.append(button('Carry-in = '+C,()=>{C^=1;paint()},!!C));
+   const [s,r]=calc(A,B,full?C:0);
+   drawing.replaceChildren();drawing.append(circuit(full?'Full-adder':'Half-adder',full?[['A',A],['B',B],['Rᵢ₋₁',C]]:[['A',A],['B',B]],[['S',s],['R',r]]));
+   outs.replaceChildren();outs.append(output('SUM (S)',s),output('CARRY (R)',r));
+   explain.replaceChildren();explain.append(formula((full?A+' + '+B+' + '+C:A+' + '+B)+' = '+r+s+'₂ = '+(A+B+(full?C:0))+'₁₀'));
+   const rows=[];for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<(full?2:1);c++){const [ss,rr]=calc(a,b,c);rows.push(full?[a,b,c,rr,ss]:[a,b,rr,ss])}
+   t.replaceChildren();t.append(table(full?['A','B','Rᵢ₋₁','Rᵢ','S']:['A','B','R','S'],rows,full?A*4+B*2+C:A*2+B));
+ }
+ paint();
+ const p3=panel('Circuit construction','The half-adder can be built using XOR for the sum and AND for the carry. A full-adder can be built with two XOR, two AND and one OR gate, or two half-adders plus OR.');host.append(p3);
+}
+function comparator(host){
+ const p=panel('One-bit comparator','A and B each contain one bit. Exactly one of the three outputs must be high: fₛ = A·B̅ for greater, fₑ = ¬(A ⊕ B) for equal, fᵢ = Ā·B for less.');
+ const inputs=document.createElement('div');inputs.className='cs-controls';const drawing=document.createElement('div'),outs=document.createElement('div');outs.className='cs-outputs';const t=document.createElement('div');p.append(inputs,drawing,outs,t);host.append(p);
+ function calc(a,b){return [a&(!b?1:0),a===b?1:0,(!a?1:0)&b]}
+ function paint(){inputs.replaceChildren();inputs.append(button('A = '+A,()=>{A^=1;paint()},!!A),button('B = '+B,()=>{B^=1;paint()},!!B));const [gt,eq,lt]=calc(A,B);drawing.replaceChildren();drawing.append(circuit('CMP',[['A',A],['B',B]],[['fₛ',gt],['fₑ',eq],['fᵢ',lt]]));outs.replaceChildren();outs.append(output('A > B',gt),output('A = B',eq),output('A < B',lt));t.replaceChildren();t.append(table(['A','B','fₛ','fₑ','fᵢ'],[[0,0,0,1,0],[0,1,0,0,1],[1,0,1,0,0],[1,1,0,1,0]],A*2+B))}
+ paint();
+}
+function multiplexer(host){
+ const p=panel('Multiplexer — choose one input','An N-to-1 MUX uses log₂(N) selector bits to forward one of N information inputs to S. Choose its size, change data inputs, then choose which input is read.');
+ const sizes=document.createElement('div');sizes.className='cs-controls';const data=document.createElement('div');data.className='cs-controls';const select=document.createElement('div');select.className='cs-controls';const out=document.createElement('div');out.className='cs-outputs';const explain=document.createElement('div');p.append(sizes,data,select,out,explain);host.append(p);
+ function paint(){
+  sizes.replaceChildren();[2,4,8].forEach(n=>sizes.append(button(n+' → 1',()=>{muxSize=n;muxSelect=Math.min(muxSelect,n-1);paint()},muxSize===n)));
+  data.replaceChildren();for(let i=0;i<muxSize;i++)data.append(button('E'+i+' = '+muxData[i],()=>{muxData[i]^=1;paint()},!!muxData[i]));
+  select.replaceChildren();
+  const bits=Math.log2(muxSize);
+  for(let j=bits-1;j>=0;j--)select.append(button('C'+j+' = '+((muxSelect>>j)&1),()=>{muxSelect^=(1<<j);paint()},!!((muxSelect>>j)&1)));
+  out.replaceChildren();out.append(output('SELECTED E'+muxSelect,muxData[muxSelect]),output('OUTPUT S',muxData[muxSelect]));
+  explain.replaceChildren();explain.append(formula('C = '+muxSelect.toString(2).padStart(bits,'0')+'₂ → S = E'+muxSelect+' = '+muxData[muxSelect]));
+ }
+ paint();
+ const p2=panel('MUX as a logic-function generator','Your slides show that an 8→1 MUX can implement full-adder output functions. Connect its selectors to A, B and carry-in; program E0…E7 with each truth-table output bit.');host.append(p2);
+}
+function transcoder(host){
+ const p=panel('Binary to Gray transcoder','A transcoder converts a code X of n bits into another code Y of m bits. Binary → Gray preserves the first bit; every following bit is the XOR of neighboring binary bits.');
+ const input=document.createElement('input');input.className='cs-input';input.type='text';input.maxLength=12;input.value='101110';input.setAttribute('aria-label','Binary sequence');
+ const conversion=document.createElement('div');p.append(input,conversion);host.append(p);
+ function convert(){const raw=input.value.replace(/[^01]/g,'').slice(0,12);if(raw!==input.value)input.value=raw;let result='';for(let i=0;i<raw.length;i++)result+=i===0?raw[i]:Number(raw[i-1])^Number(raw[i]);conversion.replaceChildren();conversion.append(formula('Binary '+(raw||'—')+' → Gray '+(result||'—')));}
+ input.oninput=convert;convert();
+ const d=panel('7-segment display','For a common-cathode display, a high level (1) lights a segment. For common-anode, a low level (0) lights it. Select a hexadecimal digit and see segments a–g and their required activation levels.');
+ const controls=document.createElement('div');controls.className='cs-controls';const wrap=document.createElement('div');wrap.style.display='flex';wrap.style.gap='20px';wrap.style.flexWrap='wrap';wrap.style.alignItems='center';const drawing=document.createElement('div'),tableEl=document.createElement('div');wrap.append(drawing,tableEl);d.append(controls,wrap);host.append(d);
+ const patterns=[0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7d,0x07,0x7f,0x6f,0x77,0x7c,0x39,0x5e,0x79,0x71];
+ function paint(){
+  controls.replaceChildren();controls.append(button('Common cathode',()=>{common='cathode';paint()},common==='cathode'),button('Common anode',()=>{common='anode';paint()},common==='anode'));
+  const picker=document.createElement('select');picker.className='cs-input';picker.style.maxWidth='90px';
+  for(let i=0;i<16;i++){const option=document.createElement('option');option.value=i;option.textContent=i.toString(16).toUpperCase();picker.append(option)}
+  picker.value=String(seven);picker.onchange=()=>{seven=+picker.value;paint()};controls.append(picker);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 160 260');svg.setAttribute('class','cs-seven');svg.setAttribute('role','img');svg.setAttribute('aria-label','Seven segment digit '+seven.toString(16).toUpperCase());
+  const rects=[[30,12,100,16],[130,29,16,95],[130,137,16,94],[30,231,100,16],[14,137,16,94],[14,29,16,95],[30,121,100,16]];
+  rects.forEach(([x,y,w,h],i)=>{const bit=!!(patterns[seven]&(1<<i));const r=document.createElementNS('http://www.w3.org/2000/svg','rect');Object.entries({x,y,width:w,height:h,rx:6,fill:bit?'#64f3db':'#263950',stroke:bit?'#c5ffec':'#405671'}).forEach(([k,v])=>r.setAttribute(k,v));svg.append(r)});
+  drawing.replaceChildren();drawing.append(svg);
+  const rows='abcdefg'.split('').map((name,i)=>[name,(patterns[seven]>>i)&1,common==='cathode'?(patterns[seven]>>i)&1:1-((patterns[seven]>>i)&1)]);
+  tableEl.replaceChildren();tableEl.append(table(['Segment','Lit?','Pin logic'],rows,-1));
+ }
+ paint();
+}
+function renderQuiz(i){const q=quiz[i];$('csQuestion').textContent=q[0];$('csQuiz').replaceChildren();$('csFeedback').textContent='';q[1].forEach((x,j)=>$('csQuiz').append(button(x,()=>{$('csFeedback').textContent=(j===q[2]?'✓ Correct. ':'Try again. ')+q[3];$('csFeedback').style.color=j===q[2]?'#78f4d9':'#ffd58f'})))}
+function render(i){
+ current=i;$('csKicker').textContent='CHAPTER 03 / LESSON 0'+(i+1);$('csTitle').textContent=names[i];$('csDescription').textContent=descriptions[i];
+ $('csTabs').replaceChildren();names.forEach((name,j)=>$('csTabs').append(button((j+1)+'. '+name,()=>window.electronicsCombiNavigate('combi-'+j),j===i)));
+ $('csContent').replaceChildren();[lessonBasics,el=>addition(el,false),el=>addition(el,true),comparator,multiplexer,transcoder][i]($('csContent'));
+ renderQuiz(i);const done=window.electronicsCombiProgress?.get()?.[i]||false;
+ $('csComplete').textContent=done?'✓ Lesson completed':'✓ Mark lesson complete';$('csComplete').classList.toggle('done',done);
+ $('csPrevious').disabled=i===0;$('csNext').textContent=i===5?'Back to chapter →':'Next lesson →';
+}
+$('csComplete').onclick=()=>{const p=window.electronicsCombiProgress;if(!p)return;p.set(current,!p.get()[current]);render(current)};
+$('csPrevious').onclick=()=>window.electronicsCombiNavigate('combi-'+Math.max(0,current-1));
+$('csNext').onclick=()=>window.electronicsCombiNavigate(current===5?'combi':'combi-'+(current+1));
+const cards=$('combiCards');names.forEach((name,i)=>{const card=document.createElement('div');card.className='chapter-lesson-card';const symbol=document.createElement('div');symbol.className='chapter-symbol';symbol.textContent=['∑','S','+','>','MUX','7'][i];const info=document.createElement('div'),hd=document.createElement('strong'),p=document.createElement('p');hd.textContent='Lesson 0'+(i+1)+' — '+name;p.textContent=descriptions[i];info.append(hd,p);const link=button('Open lesson →',()=>window.electronicsCombiNavigate('combi-'+i));link.className='course-cta';card.append(symbol,info,link);cards.append(card)});
+window.electronicsCombiLesson=render;
 })();
 </script>
 </body>
