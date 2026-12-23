@@ -216,6 +216,13 @@
 .cs-columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .cs-feedback{min-height:20px;color:#78f4d9;font-size:13px}
 @media(max-width:680px){.cs-columns{grid-template-columns:1fr}.cs-panel{padding:14px}.cs-output{min-width:85px}.cs-table th,.cs-table td{padding:7px 3px}}
+
+.part-heading{display:flex;align-items:center;border:1px solid #35536d;background:#162c43;border-radius:10px;margin:14px 0 6px}
+.part-label{flex:1;border:0;background:transparent;color:#8df9e9;font-size:11px;font-weight:900;letter-spacing:.8px;text-align:left;padding:13px 9px;cursor:pointer}
+.part-arrow{border:0;background:transparent;min-width:42px;min-height:42px;color:#b5cce3;font-size:22px;cursor:pointer;touch-action:manipulation}
+.part-arrow[aria-expanded=false]{transform:rotate(-90deg)}
+.part-content{padding-left:7px;border-left:2px solid #355e76;margin-left:8px}
+.part-content[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -226,7 +233,7 @@
     <div class="side-label">Explore</div>
     <button class="side-button" id="overviewNav" type="button"><span class="side-icon">⌂</span> Overview</button>
     <div class="side-label" style="margin-top:20px">Chapters</div>
-    <div id="chapterNavList">
+    <div id="chapterNavList"><div class="part-heading"><button id="digitalPartName" class="part-label" type="button">DIGITAL ELECTRONICS</button><button class="part-arrow" type="button" data-part="digitalPart" aria-expanded="true">⌄</button></div><div id="digitalPart" class="part-content">
       <div class="chapter-heading"><button class="chapter-button" id="basesChapterNav" type="button"><span class="side-icon">₁₀</span> Bases &amp; Representation</button><button class="chapter-expand" type="button" data-stack="basesLessonStack" aria-label="Expand or collapse Bases and Representation" aria-controls="basesLessonStack" aria-expanded="true"><span class="chapter-chevron">›</span></button></div>
       <div class="lesson-stack" id="basesLessonStack">
         <button class="lesson-button" data-bases-lesson="0" type="button"><span class="lesson-dot"></span> Number systems</button>
@@ -253,18 +260,19 @@
         <button class="lesson-button" data-combi-lesson="4" type="button"><span class="lesson-dot"></span> Multiplexers</button>
         <button class="lesson-button" data-combi-lesson="5" type="button"><span class="lesson-dot"></span> Transcoders &amp; 7-segment</button>
       </div>
-      <div class="chapter-heading"><button class="chapter-button" id="flipFlopsNav" type="button"><span class="side-icon">◈</span> Flip-Flops</button><button class="chapter-expand" type="button" data-stack="flipLessonStack" aria-label="Expand or collapse Flip-Flops" aria-controls="flipLessonStack" aria-expanded="false"><span class="chapter-chevron">›</span></button></div>
+      <div class="chapter-heading"><button class="chapter-button" id="sequentialNav" type="button"><span class="side-icon">◈</span> Sequential Logic</button><button class="chapter-expand" type="button" data-stack="flipLessonStack" aria-label="Expand or collapse Sequential Logic" aria-controls="flipLessonStack" aria-expanded="false"><span class="chapter-chevron">›</span></button></div>
       <div class="lesson-stack" id="flipLessonStack" hidden>
         <button class="lesson-button active" id="jkLessonNav" type="button"><span class="lesson-dot"></span> JK Flip-Flop</button>
         <button class="lesson-button" id="dLessonNav" type="button"><span class="lesson-dot"></span> D Flip-Flop</button>
       </div>
+      </div><div class="part-heading"><button id="analogPartName" class="part-label" type="button">ANALOG ELECTRONICS</button><button class="part-arrow" type="button" data-part="analogPart" aria-expanded="true">⌄</button></div><div id="analogPart" class="part-content">
       <div class="chapter-heading"><button class="chapter-button" id="diodeChapterNav" type="button"><span class="side-icon">▷</span> Diode</button><button class="chapter-expand" type="button" data-stack="diodeLessonStack" aria-label="Expand or collapse Diode" aria-controls="diodeLessonStack" aria-expanded="false"><span class="chapter-chevron">›</span></button></div>
       <div class="lesson-stack" id="diodeLessonStack" hidden>
         <button class="lesson-button" data-diode-lesson="0" type="button"><span class="lesson-dot"></span> Diode basics</button>
         <button class="lesson-button" data-diode-lesson="1" type="button"><span class="lesson-dot"></span> I–V characteristic</button>
         <button class="lesson-button" data-diode-lesson="2" type="button"><span class="lesson-dot"></span> Equivalent models</button>
         <button class="lesson-button" data-diode-lesson="3" type="button"><span class="lesson-dot"></span> Rectification & uses</button>
-      </div>
+      </div></div>
     </div>
     <button type="button" class="side-add" id="addChapter">＋ Add a chapter</button>
     <div class="sidebar-spacer"></div>
@@ -282,8 +290,8 @@
       <div class="course-card featured-card" style="margin-bottom:20px"><small>Chapter 01 · 6 interactive lessons · Based on Conversion_bases (Parts 1 &amp; 2)</small><h2>₁₀ Conversion Between Bases &amp; Number Representation</h2><p>Binary, decimal, octal and hexadecimal; positional weights; conversions; BCD and Gray code; binary addition; signed representations; and overflow.</p><button class="course-cta" id="startBases" type="button">Start Chapter 1 →</button></div>
       <div class="page-grid">
         <div class="course-card featured-card">
-          <small>Chapter 04 · 2 lessons</small><h2>◈ Flip-Flops</h2><p>Discover how digital circuits remember a bit. Explore the JK flip-flop and the D (data) flip-flop using animated, interactive simulations.</p>
-          <button class="course-cta" id="startChapter" type="button">Explore Flip-Flops →</button>
+          <small>Chapter 04 · Sequential Logic</small><h2>◈ Sequential Logic</h2><p>Discover how digital circuits remember a bit. Explore the JK flip-flop and the D (data) flip-flop using animated, interactive simulations.</p>
+          <button class="course-cta" id="startChapter" type="button">Explore Sequential Logic →</button>
         </div>
         <div class="course-card"><small>Your progress</small><h2 id="progressNumber">0 of 23</h2><p>Lessons completed</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressLabel">0% complete</small></div>
       </div>
@@ -347,7 +355,7 @@
   <div style="display:flex;gap:10px;justify-content:space-between"><button class="btn-secondary" id="csPrevious" type="button">← Previous</button><button class="btn-primary" id="csNext" type="button">Next lesson →</button></div>
 </section>
     <section class="course-page" id="chapterView" hidden>
-      <p class="intro-kicker">Chapter 04 · Sequential logic</p><h1 class="page-title">Flip-Flops</h1>
+      <p class="intro-kicker">Chapter 04 · Sequential logic</p><h1 class="page-title">Sequential Logic</h1>
       <p class="page-subtitle">Flip-flops are circuits that can remember one bit. Explore what determines their state and when that state changes.</p>
       <div class="course-card"><small>Lesson 01 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">JK</div><div><strong>JK Flip-Flop</strong><p>Hold, Reset, Set, Toggle · Timing waveforms · Live clock</p></div><button type="button" class="course-cta" id="openJK">Open lesson →</button></div></div>
       <div class="course-card" style="margin-top:18px"><small>Lesson 02 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">D</div><div><strong>D Flip-Flop</strong><p>Data input D · Rising-edge capture · Live Q and Q̅ · Timing diagram</p></div><button type="button" class="course-cta" id="openD">Open lesson →</button></div></div>
@@ -698,12 +706,13 @@
     for(let i=0;i<parts.length;i++){const sp=document.createElement('span');sp.className='crumb-separator';sp.textContent='/';b.append(sp);b.append(make(parts[i][0],parts[i][1]));}
   };
   function show(route){
-    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&actual!=='bases'&&actual!=='boolean'&&actual!=='combi'&&!/^combi-[0-5]$/.test(actual)&&!/^boolean-[0-4]$/.test(actual)&&!/^bases-[0-5]$/.test(actual)&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
+    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='sequential'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&actual!=='bases'&&actual!=='boolean'&&actual!=='combi'&&!/^combi-[0-5]$/.test(actual)&&!/^boolean-[0-4]$/.test(actual)&&!/^bases-[0-5]$/.test(actual)&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
+    if(actual==='flipflops')actual='sequential';
     if(actual.startsWith('custom-')&&!state.chapters.some(c=>c.id===actual.slice(7)))actual='overview';
     selected=actual;
     for(const id of views)$(id).hidden=true;
     $('overviewNav').classList.toggle('active',actual==='overview');
-    $('flipFlopsNav').classList.toggle('active',actual==='flipflops');
+    $('sequentialNav').classList.toggle('active',actual==='sequential');
     $('jkLessonNav').classList.toggle('active',actual==='jk');
     $('dLessonNav').classList.toggle('active',actual==='d');
     $('diodeChapterNav').classList.toggle('active',actual==='diode');
@@ -722,9 +731,9 @@
     else if(/^combi-[0-5]$/.test(actual)){$('combiLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsCombiLesson?.(i);crumbs([['Combinational Systems','combi'],[['Circuit basics','Half-adder','Full-adder','1-bit comparator','Multiplexers','Transcoders & 7-segment'][i],null]]);}
     else if(/^boolean-[0-4]$/.test(actual)){$('booleanLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsBooleanLesson?.(i);crumbs([['Boolean Algebra','boolean'],[['Boolean variables','Logic gates','Boolean theorems','Minterms & SOP','Karnaugh maps'][i],null]]);}
     else if(/^bases-[0-5]$/.test(actual)){$('basesLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsBasesLesson?.(i);crumbs([['Conversion Between Bases','bases'],[['Number systems','Base conversion','BCD & Gray code','Binary addition','Negative numbers','Carry & overflow'][i],null]]);}
-    else if(actual==='flipflops'){$('chapterView').hidden=false;crumbs([['Flip-Flops',null]]);}
-    else if(actual==='jk'){$('jkLessonView').hidden=false;crumbs([['Flip-Flops','flipflops'],['JK Flip-Flop',null]]);}
-    else if(actual==='d'){$('dLessonView').hidden=false;crumbs([['Flip-Flops','flipflops'],['D Flip-Flop',null]]);}
+    else if(actual==='sequential'){$('chapterView').hidden=false;crumbs([['Sequential Logic',null]]);}
+    else if(actual==='jk'){$('jkLessonView').hidden=false;crumbs([['Sequential Logic','sequential'],['JK Flip-Flop',null]]);}
+    else if(actual==='d'){$('dLessonView').hidden=false;crumbs([['Sequential Logic','sequential'],['D Flip-Flop',null]]);}
     else if(actual==='diode'){$('diodeChapterView').hidden=false;crumbs([['Diode',null]]);}
     else if(/^diode-[0-3]$/.test(actual)){$('diodeLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsDiodeLesson?.(i);crumbs([['Diode','diode'],[['Diode basics','I–V characteristic','Equivalent models','Rectification & uses'][i],null]]);}
     else {const id=actual.slice(7);const c=state.chapters.find(x=>x.id===id);if(c){
@@ -758,8 +767,8 @@
     state.chapters.push({id,title,lessons:[]});save();renderCustom();show('custom-'+id);
   });
   $('overviewNav').onclick=()=>show('overview');
-  $('flipFlopsNav').onclick=()=>{
-    show('flipflops');
+  $('sequentialNav').onclick=()=>{
+    show('sequential');
   };
   $('jkLessonNav').onclick=()=>show('jk');
   $('dLessonNav').onclick=()=>show('d');
@@ -782,7 +791,11 @@
       list.hidden=!open;
     });
   });
-  $('startBases').onclick=()=>show('bases');
+  document.querySelectorAll('.part-arrow').forEach(arrow=>{
+     const content=$(arrow.dataset.part);const flip=()=>{const visible=arrow.getAttribute('aria-expanded')!=='true';arrow.setAttribute('aria-expanded',String(visible));content.hidden=!visible;};
+     arrow.onclick=flip;$(arrow.dataset.part==='digitalPart'?'digitalPartName':'analogPartName').onclick=flip;
+   });
+   $('startBases').onclick=()=>show('bases');
   document.querySelectorAll('[data-bases-lesson]').forEach(b=>b.onclick=()=>show('bases-'+b.dataset.basesLesson));
   $('startDiode').onclick=()=>show('diode');
   document.querySelectorAll('[data-diode-lesson]').forEach(b=>b.onclick=()=>show('diode-'+b.dataset.diodeLesson));
@@ -790,7 +803,7 @@
   window.electronicsBasesNavigate=show;
   window.electronicsBooleanNavigate=show;
   window.electronicsCombiNavigate=show;
-  $('startChapter').onclick=()=>show('flipflops');$('openJK').onclick=()=>show('jk');$('openD').onclick=()=>show('d');
+  $('startChapter').onclick=()=>show('sequential');$('openJK').onclick=()=>show('jk');$('openD').onclick=()=>show('d');
   $('mobileMenu').onclick=()=>{$('courseSidebar').classList.toggle('open')};
   $('completeLesson').onclick=()=>{state.completed=!state.completed;save();progress()};
   $('dCompleteLesson').onclick=()=>{state.dCompleted=!state.dCompleted;save();progress()};
