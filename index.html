@@ -128,6 +128,30 @@
 .di-option{display:block;background:#1b2f49;border:1px solid #384d69;border-radius:11px;padding:11px;margin:8px 0;color:#e0ebfa}
 .di-option input{margin-right:10px;accent-color:#35dfca}
 @media(max-width:660px){.di-flex{grid-template-columns:1fr}.di-box{padding:15px}.di-tabs{gap:5px}.di-tabs button{padding:9px 10px}}
+
+/* Chapter 1 — bases and number representation */
+#basesChapterView[hidden],#basesLessonView[hidden]{display:none!important}
+.base-shell{max-width:1150px}.base-step{border:1px solid #334c6f;border-radius:14px;background:#172642;padding:16px;margin:12px 0}.base-step h3{font-size:17px;margin:0 0 8px}.base-step p{color:#b6cae4;font-size:13px;line-height:1.7}
+.base-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:16px 0}
+.base-controls label{display:grid;gap:6px;color:#a7bfdc;font-size:12px;font-weight:850;flex:1;min-width:120px}
+.base-controls input,.base-controls select{background:#0b172b;border:1px solid #496181;border-radius:10px;color:#e8f5ff;padding:12px 10px;font:700 14px ui-monospace,monospace;min-width:0;width:100%}
+.base-controls input:focus,.base-controls select:focus{outline:2px solid #4ce5d5}
+.base-pill{display:inline-flex;background:#1b3c48;border:1px solid #2e8f89;color:#89ffdf;padding:6px 11px;border-radius:10px;font:800 13px ui-monospace,monospace}
+.base-big{font:900 clamp(22px,4vw,35px) ui-monospace,monospace;color:#67f2da;overflow-wrap:anywhere}
+.base-explain{color:#bfd2e7;font-size:13px;line-height:1.8}
+.base-cells{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}
+.base-cell{background:#223750;border:1px solid #4b6584;border-radius:12px;padding:10px 11px;min-width:45px;text-align:center;animation:bappear .28s ease both}
+.base-cell strong{font-size:18px;font-family:ui-monospace,monospace;color:#7ff8e3;display:block}
+.base-cell small{font-size:10px;color:#98b0d0}
+@keyframes bappear{from{transform:translateY(7px);opacity:.3}to{transform:translateY(0);opacity:1}}
+.base-choice{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.base-choice button{background:#243750;border:1px solid #486181;border-radius:9px;padding:10px 13px;color:#e2efff;font:800 12px system-ui}
+.base-choice button.active{color:#8dffe7;background:#245247;border-color:#47dfcd}
+.base-feedback{min-height:21px;color:#67e9d6;font-size:13px;margin-top:12px}
+.base-q{background:#192b46;border:1px solid #3f5977;border-radius:13px;padding:17px;margin:17px 0}
+.base-q p{margin:0 0 10px;font-size:14px}
+.base-chart{width:100%;height:auto;max-height:215px;background:#0b162a;border-radius:11px}
+@media(max-width:560px){.base-controls label{min-width:95px}.base-cell{padding:7px;min-width:37px}}
 </style>
 </head>
 <body>
@@ -139,6 +163,15 @@
     <button class="side-button" id="overviewNav" type="button"><span class="side-icon">⌂</span> Overview</button>
     <div class="side-label" style="margin-top:20px">Chapters</div>
     <div id="chapterNavList">
+      <button class="chapter-button" id="basesChapterNav" type="button"><span class="side-icon">₁₀</span> Bases &amp; Representation <span class="chapter-chevron">›</span></button>
+      <div class="lesson-stack" id="basesLessonStack">
+        <button class="lesson-button" data-bases-lesson="0" type="button"><span class="lesson-dot"></span> Number systems</button>
+        <button class="lesson-button" data-bases-lesson="1" type="button"><span class="lesson-dot"></span> Base conversion</button>
+        <button class="lesson-button" data-bases-lesson="2" type="button"><span class="lesson-dot"></span> BCD &amp; Gray code</button>
+        <button class="lesson-button" data-bases-lesson="3" type="button"><span class="lesson-dot"></span> Binary addition</button>
+        <button class="lesson-button" data-bases-lesson="4" type="button"><span class="lesson-dot"></span> Negative numbers</button>
+        <button class="lesson-button" data-bases-lesson="5" type="button"><span class="lesson-dot"></span> Carry &amp; overflow</button>
+      </div>
       <button class="chapter-button" id="flipFlopsNav" type="button" aria-expanded="true"><span class="side-icon">◈</span> Flip-Flops <span class="chapter-chevron">›</span></button>
       <div class="lesson-stack" id="flipLessonStack">
         <button class="lesson-button active" id="jkLessonNav" type="button"><span class="lesson-dot"></span> JK Flip-Flop</button>
@@ -165,32 +198,53 @@
       <p class="intro-kicker">Your learning space</p>
       <h1 class="page-title">Electronics, <span style="color:#54e9d6">made simple.</span></h1>
       <p class="page-subtitle">Explore concepts chapter by chapter, experiment with real logic states, and understand the reason behind every result.</p>
+      <div class="course-card featured-card" style="margin-bottom:20px"><small>Chapter 01 · 6 interactive lessons · Based on Conversion_bases (Parts 1 &amp; 2)</small><h2>₁₀ Conversion Between Bases &amp; Number Representation</h2><p>Binary, decimal, octal and hexadecimal; positional weights; conversions; BCD and Gray code; binary addition; signed representations; and overflow.</p><button class="course-cta" id="startBases" type="button">Start Chapter 1 →</button></div>
       <div class="page-grid">
         <div class="course-card featured-card">
-          <small>Chapter 01 · 2 lessons</small><h2>◈ Flip-Flops</h2><p>Discover how digital circuits remember a bit. Explore the JK flip-flop and the D (data) flip-flop using animated, interactive simulations.</p>
+          <small>Chapter 02 · 2 lessons</small><h2>◈ Flip-Flops</h2><p>Discover how digital circuits remember a bit. Explore the JK flip-flop and the D (data) flip-flop using animated, interactive simulations.</p>
           <button class="course-cta" id="startChapter" type="button">Explore Flip-Flops →</button>
         </div>
         <div class="course-card"><small>Your progress</small><h2 id="progressNumber">0 of 2</h2><p>Lessons completed</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressLabel">0% complete</small></div>
       </div>
-      <div class="course-card" style="margin-top:19px"><small>Chapter 02 · 4 lessons · Source: Diode.pptx</small><h2>▷ Diode</h2><p>Understand anode and cathode, forward and reverse bias, current–voltage characteristics, equivalent models, half-wave rectification, and applications with live interactive experiments.</p><button class="course-cta" id="startDiode" type="button">Explore Diode →</button></div>
+      <div class="course-card" style="margin-top:19px"><small>Chapter 03 · 4 lessons · Source: Diode.pptx</small><h2>▷ Diode</h2><p>Understand anode and cathode, forward and reverse bias, current–voltage characteristics, equivalent models, half-wave rectification, and applications with live interactive experiments.</p><button class="course-cta" id="startDiode" type="button">Explore Diode →</button></div>
       <div id="addedOverviewChapters"></div>
     </section>
+
+<section class="course-page base-shell" id="basesChapterView" hidden>
+ <p class="intro-kicker">Chapter 01 · Digital number systems</p>
+ <h1 class="page-title">Conversion Between Bases <span style="color:#4ae9d4">&amp; Number Representation</span></h1>
+ <p class="page-subtitle">Two-part course • Based on your PowerPoints from Ameni DRISS (2025–2026). Learn the principles visually, then practice with calculators, worked steps and quizzes.</p>
+ <div id="basesCards"></div>
+</section>
+<section class="course-page base-shell" id="basesLessonView" hidden>
+ <div class="lesson-toolbar"><span id="basesKicker" class="lesson-kicker">CHAPTER 01 / LESSON 01</span><button class="complete-button" id="basesComplete" type="button">✓ Mark lesson complete</button></div>
+ <p class="intro-kicker">Electronics / Digital foundations</p>
+ <h1 class="page-title" id="basesTitle">Number systems</h1>
+ <p class="page-subtitle" id="basesSubtitle"></p>
+ <div id="basesLessonTabs" class="base-choice"></div>
+ <div id="basesContent"></div>
+ <div class="base-step">
+   <h3>Test yourself</h3>
+   <div class="base-q"><p id="basesQuestion"></p><div id="basesAnswers" class="base-choice"></div><p id="basesFeedback" class="base-feedback" aria-live="polite"></p></div>
+ </div>
+ <div style="display:flex;gap:10px;justify-content:space-between"><button id="basesPrev" class="btn-secondary" type="button">← Previous</button><button id="basesNext" class="btn-primary" type="button">Next lesson →</button></div>
+</section>
     <section class="course-page" id="chapterView" hidden>
-      <p class="intro-kicker">Chapter 01 · Sequential logic</p><h1 class="page-title">Flip-Flops</h1>
+      <p class="intro-kicker">Chapter 02 · Sequential logic</p><h1 class="page-title">Flip-Flops</h1>
       <p class="page-subtitle">Flip-flops are circuits that can remember one bit. Explore what determines their state and when that state changes.</p>
       <div class="course-card"><small>Lesson 01 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">JK</div><div><strong>JK Flip-Flop</strong><p>Hold, Reset, Set, Toggle · Timing waveforms · Live clock</p></div><button type="button" class="course-cta" id="openJK">Open lesson →</button></div></div>
       <div class="course-card" style="margin-top:18px"><small>Lesson 02 · Interactive simulator</small><div class="chapter-lesson-card"><div class="chapter-symbol">D</div><div><strong>D Flip-Flop</strong><p>Data input D · Rising-edge capture · Live Q and Q̅ · Timing diagram</p></div><button type="button" class="course-cta" id="openD">Open lesson →</button></div></div>
     </section>
 
 <section class="course-page di-page" id="diodeChapterView" hidden>
-<p class="intro-kicker">Chapter 02 · Semiconductor devices</p>
+<p class="intro-kicker">Chapter 03 · Semiconductor devices</p>
 <h1 class="page-title">Diode</h1>
 <p class="page-subtitle">Learn from your uploaded <b>Diode.pptx</b> through animations, experiments and small challenges. A diode conducts mainly in one direction and blocks in the other.</p>
 <div class="di-box"><h3>Chapter map</h3><p class="di-muted">Follow the lessons in order, or pick a topic to explore.</p>
 <div id="diodeLessonCards"></div></div>
 </section>
 <section class="course-page di-page" id="diodeLessonView" hidden>
- <div class="lesson-toolbar"><span class="lesson-kicker" id="diodeKicker">CHAPTER 02 · LESSON 01</span><button id="diodeComplete" class="complete-button" type="button">✓ Mark lesson complete</button></div>
+ <div class="lesson-toolbar"><span class="lesson-kicker" id="diodeKicker">CHAPTER 03 · LESSON 01</span><button id="diodeComplete" class="complete-button" type="button">✓ Mark lesson complete</button></div>
  <p class="intro-kicker">Electronic components · Animated lesson</p>
  <h1 class="page-title" id="diodeTitle">Diode basics</h1>
  <p class="page-subtitle" id="diodeSubtitle"></p>
@@ -203,7 +257,7 @@
 
 
 <section class="wrapper d-lesson" id="dLessonView" hidden>
-  <div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 01 &nbsp; / &nbsp; LESSON 02</div><button id="dCompleteLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
+  <div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 02 &nbsp; / &nbsp; LESSON 02</div><button id="dCompleteLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
   <section class="hero">
     <div>
       <p class="eyebrow">Digital electronics made visual</p>
@@ -291,7 +345,7 @@
 </section>
 
 <div class="wrapper" id="jkLessonView">
-<div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 01 &nbsp; / &nbsp; LESSON 01</div><button id="completeLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
+<div class="lesson-toolbar"><div class="lesson-kicker">CHAPTER 02 &nbsp; / &nbsp; LESSON 01</div><button id="completeLesson" class="complete-button" type="button">✓ Mark lesson complete</button></div>
   <header class="topbar">
     <div class="brand"><div class="brandmark" aria-hidden="true">⌁</div> LOGIC <span style="color:#4a617d">/</span> LAB</div>
     <div class="tag">100% interactive · Works offline</div>
@@ -511,15 +565,15 @@
   'use strict';
   const $=s=>document.getElementById(s);
   const storageKey='electronics_academy_v1';
-  const fallback={completed:false,dCompleted:false,diodeCompleted:[false,false,false,false],chapters:[]};
+  const fallback={completed:false,dCompleted:false,diodeCompleted:[false,false,false,false],basesCompleted:[false,false,false,false,false,false],chapters:[]};
   let state=fallback;
-  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object')state={completed:!!saved.completed,dCompleted:!!saved.dCompleted,diodeCompleted:Array.isArray(saved.diodeCompleted)?[0,1,2,3].map(i=>!!saved.diodeCompleted[i]):[false,false,false,false],chapters:Array.isArray(saved.chapters)?saved.chapters.filter(c=>c&&typeof c.title==='string').slice(0,40):[]};}catch(e){}
+  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object')state={completed:!!saved.completed,dCompleted:!!saved.dCompleted,diodeCompleted:Array.isArray(saved.diodeCompleted)?[0,1,2,3].map(i=>!!saved.diodeCompleted[i]):[false,false,false,false],basesCompleted:Array.isArray(saved.basesCompleted)?[0,1,2,3,4,5].map(i=>!!saved.basesCompleted[i]):[false,false,false,false,false,false],chapters:Array.isArray(saved.chapters)?saved.chapters.filter(c=>c&&typeof c.title==='string').slice(0,40):[]};}catch(e){}
   const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}};
   const clean=s=>String(s||'').trim().slice(0,65);
-  const views=['overviewView','chapterView','customChapterView','jkLessonView','dLessonView','diodeChapterView','diodeLessonView'];
+  const views=['overviewView','chapterView','customChapterView','jkLessonView','dLessonView','diodeChapterView','diodeLessonView','basesChapterView','basesLessonView'];
   let selected='jk';
   const closeMenu=()=>{$('courseSidebar').classList.remove('open')};
-  const progress=()=>{const n=Number(state.completed)+Number(state.dCompleted)+state.diodeCompleted.filter(Boolean).length,pct=Math.round(n/6*100);$('progressNumber').textContent=n+' of 6';$('progressFill').style.width=pct+'%';$('progressLabel').textContent=pct+'% complete';$('completeLesson').textContent=state.completed?'✓ Lesson completed':'✓ Mark lesson complete';$('completeLesson').classList.toggle('done',state.completed);$('dCompleteLesson').textContent=state.dCompleted?'✓ Lesson completed':'✓ Mark lesson complete';$('dCompleteLesson').classList.toggle('done',state.dCompleted) };
+  const progress=()=>{const n=Number(state.completed)+Number(state.dCompleted)+state.diodeCompleted.filter(Boolean).length+state.basesCompleted.filter(Boolean).length,pct=Math.round(n/12*100);$('progressNumber').textContent=n+' of 12';$('progressFill').style.width=pct+'%';$('progressLabel').textContent=pct+'% complete';$('completeLesson').textContent=state.completed?'✓ Lesson completed':'✓ Mark lesson complete';$('completeLesson').classList.toggle('done',state.completed);$('dCompleteLesson').textContent=state.dCompleted?'✓ Lesson completed':'✓ Mark lesson complete';$('dCompleteLesson').classList.toggle('done',state.dCompleted) };
   const crumbs=(parts)=>{
     const b=$('breadcrumbs');b.replaceChildren();
     const make=(text,route)=>{const node=document.createElement(route?'a':'b');node.textContent=text;if(route){node.href='#'+route;node.addEventListener('click',e=>{e.preventDefault();show(route)})}return node};
@@ -527,7 +581,7 @@
     for(let i=0;i<parts.length;i++){const sp=document.createElement('span');sp.className='crumb-separator';sp.textContent='/';b.append(sp);b.append(make(parts[i][0],parts[i][1]));}
   };
   function show(route){
-    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
+    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&actual!=='bases'&&!/^bases-[0-5]$/.test(actual)&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
     if(actual.startsWith('custom-')&&!state.chapters.some(c=>c.id===actual.slice(7)))actual='overview';
     selected=actual;
     for(const id of views)$(id).hidden=true;
@@ -536,9 +590,13 @@
     $('jkLessonNav').classList.toggle('active',actual==='jk');
     $('dLessonNav').classList.toggle('active',actual==='d');
     $('diodeChapterNav').classList.toggle('active',actual==='diode');
+    $('basesChapterNav').classList.toggle('active',actual==='bases');
+    document.querySelectorAll('[data-bases-lesson]').forEach(b=>b.classList.toggle('active',actual==='bases-'+b.dataset.basesLesson));
     document.querySelectorAll('[data-diode-lesson]').forEach(b=>b.classList.toggle('active',actual==='diode-'+b.dataset.diodeLesson));
     document.querySelectorAll('[data-custom-id]').forEach(n=>n.classList.toggle('active',actual==='custom-'+n.dataset.customId));
     if(actual==='overview'){$('overviewView').hidden=false;crumbs([]);}
+    else if(actual==='bases'){$('basesChapterView').hidden=false;crumbs([['Conversion Between Bases',null]]);}
+    else if(/^bases-[0-5]$/.test(actual)){$('basesLessonView').hidden=false;const i=Number(actual.slice(-1));window.electronicsBasesLesson?.(i);crumbs([['Conversion Between Bases','bases'],[['Number systems','Base conversion','BCD & Gray code','Binary addition','Negative numbers','Carry & overflow'][i],null]]);}
     else if(actual==='flipflops'){$('chapterView').hidden=false;crumbs([['Flip-Flops',null]]);}
     else if(actual==='jk'){$('jkLessonView').hidden=false;crumbs([['Flip-Flops','flipflops'],['JK Flip-Flop',null]]);}
     else if(actual==='d'){$('dLessonView').hidden=false;crumbs([['Flip-Flops','flipflops'],['D Flip-Flop',null]]);}
@@ -581,16 +639,21 @@
   $('jkLessonNav').onclick=()=>show('jk');
   $('dLessonNav').onclick=()=>show('d');
   $('diodeChapterNav').onclick=()=>show('diode');
+  $('basesChapterNav').onclick=()=>show('bases');
+  $('startBases').onclick=()=>show('bases');
+  document.querySelectorAll('[data-bases-lesson]').forEach(b=>b.onclick=()=>show('bases-'+b.dataset.basesLesson));
   $('startDiode').onclick=()=>show('diode');
   document.querySelectorAll('[data-diode-lesson]').forEach(b=>b.onclick=()=>show('diode-'+b.dataset.diodeLesson));
   window.electronicsDiodeNavigate=show;
+  window.electronicsBasesNavigate=show;
   $('startChapter').onclick=()=>show('flipflops');$('openJK').onclick=()=>show('jk');$('openD').onclick=()=>show('d');
   $('mobileMenu').onclick=()=>{$('courseSidebar').classList.toggle('open')};
   $('completeLesson').onclick=()=>{state.completed=!state.completed;save();progress()};
   $('dCompleteLesson').onclick=()=>{state.dCompleted=!state.dCompleted;save();progress()};
   window.electronicsDiodeProgress={get:()=>state.diodeCompleted,set:(i,v)=>{state.diodeCompleted[i]=v;save();progress()}};
+  window.electronicsBasesProgress={get:()=>state.basesCompleted,set:(i,v)=>{state.basesCompleted[i]=v;save();progress()}};
   window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
-  renderCustom();progress();show(location.hash.slice(1)||'jk');
+  renderCustom();progress();show(location.hash.slice(1)||'overview');
 })();
 </script>
 
@@ -836,7 +899,7 @@ function renderRectifier(){
 }
 function render(i){
  state.lesson=i;
- $('diodeKicker').textContent='CHAPTER 02 / LESSON 0'+(i+1);
+ $('diodeKicker').textContent='CHAPTER 03 / LESSON 0'+(i+1);
  $('diodeTitle').textContent=titles[i];$('diodeSubtitle').textContent=subtitles[i];
  const tabs=$('diodeLessonTabs');tabs.replaceChildren();
  titles.forEach((name,n)=>tabs.append(btn((n+1)+'. '+name,()=>window.electronicsDiodeNavigate('diode-'+n),i===n)));
@@ -865,6 +928,160 @@ titles.forEach((name,i)=>{
  card.append(badge,info,open);cards.append(card);
 });
 window.electronicsDiodeLesson=render;
+})();
+</script>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['Number systems','Base conversion','BCD & Gray code','Binary addition','Negative numbers','Carry & overflow'];
+const subtitles=[
+ 'Discover bases 2, 8, 10 and 16, positional weights, MSB and LSB, and why computers use binary.',
+ 'Explore polynomial expansion, successive division, 4-bit hexadecimal and 3-bit octal grouping.',
+ 'Build Binary-Coded Decimal digits and generate the reflected Gray code bit by bit.',
+ 'Practice binary addition and carry propagation with an interactive bit-column breakdown.',
+ 'Compare sign-magnitude, one’s complement and two’s complement on a fixed bit width.',
+ 'See why carries differ from signed overflow and how 8-bit storage limits results.'
+];
+const questions=[
+ ['Which digits are allowed in base 8?',['0 through 7','0 through 8','0 through F'],0,'Octal has exactly eight symbols: 0–7.'],
+ ['What is (1100)₂ in decimal?',['10','12','14'],1,'8 + 4 + 0 + 0 = 12.'],
+ ['How many bits encode each BCD decimal digit?',['3','4','8'],1,'BCD uses one 4-bit group per decimal digit.'],
+ ['What is 1 + 1 in binary?',['10','11','2'],0,'The result is 10₂: sum bit 0 and a carry of 1.'],
+ ['How do you form two’s complement?',['Flip every bit only','Invert bits and add 1','Change the first bit only'],1,'Two’s complement is bitwise inversion followed by adding 1 within the chosen width.'],
+ ['Which 8-bit signed addition overflows?',['10 + 20','100 + 60','−20 + 10'],1,'100 + 60 = 160, outside signed 8-bit range −128…127.']
+];
+let lesson=0;
+const digits='0123456789ABCDEF';
+function select(label,options,value){return '<label>'+label+'<select>'+options.map(x=>'<option value="'+x+'" '+(String(x)===String(value)?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';}
+function group(title,html){const c=document.createElement('section');c.className='base-step';c.innerHTML='<h3>'+title+'</h3>'+html;return c;}
+function choice(label,active,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.className=active?'active':'';b.onclick=fn;return b;}
+function numerals(num,base){return Math.trunc(num).toString(base).toUpperCase();}
+function validate(text,base){return text.length>0&&[...text].every(ch=>digits.indexOf(ch.toUpperCase())>=0&&digits.indexOf(ch.toUpperCase())<base);}
+function lesson0(host){
+ const c=group('Four number systems','<p>In digital electronics, two electrical states are represented by <b>0</b> and <b>1</b>. Octal groups bits in threes, and hexadecimal in fours. Bases are identified using a subscript: (457)₈ is not the same as (457)₁₀.</p><div class="base-controls"><label>Choose a decimal value<input id="b0value" type="number" min="0" max="65535" value="1978"></label></div><div id="b0table" class="base-cells"></div>');
+ host.append(c);
+ const inp=$('b0value'),area=$('b0table');
+ function paint(){const v=Math.max(0,Math.min(65535,Number(inp.value)||0));area.replaceChildren();for(const b of [2,8,10,16]){const cell=document.createElement('div');cell.className='base-cell';cell.style.minWidth='125px';cell.innerHTML='<small>BASE '+b+'</small><strong style="overflow-wrap:anywhere">'+numerals(v,b)+'</strong>';area.append(cell);}}
+ inp.oninput=paint;paint();
+ const d=group('Positional weights · MSB and LSB','<p>Every digit is multiplied by a power of its base. The rightmost digit has weight b⁰; the leftmost has the highest power (most significant). Example from the slides: (1001)₂ = 1×2³ + 0×2² + 0×2¹ + 1×2⁰.</p><div class="base-controls"><label>Number (base 2)<input id="b0bin" value="1001" maxlength="12"></label></div><div id="b0weights" class="base-cells"></div><div id="b0sum" class="base-big"></div>');
+ host.append(d);
+ function weighted(){let v=$('b0bin').value.replace(/[^01]/g,'').slice(0,12);if(v!==$('b0bin').value)$('b0bin').value=v;const cells=$('b0weights');cells.replaceChildren();[...v].forEach((x,i)=>{const power=v.length-1-i,sp=document.createElement('div');sp.className='base-cell';sp.innerHTML='<strong>'+x+'</strong><small>2^'+power+'</small>';cells.append(sp)});$('b0sum').textContent=v?(parseInt(v,2)+'₁₀'):'Enter binary bits';}
+ $('b0bin').oninput=weighted;weighted();
+}
+function lesson1(host){
+ const c=group('Live base converter','<p>Convert a nonnegative integer among base 2, 8, 10 and 16. The same value is represented with different symbols.</p><div class="base-controls"><label>Input value<input id="b1val" value="35" maxlength="16"></label><label>From base<select id="b1from"><option>10</option><option>2</option><option>8</option><option>16</option></select></label><label>To base<select id="b1to"><option>2</option><option>8</option><option>10</option><option>16</option></select></label></div><div id="b1answer" class="base-big"></div><p id="b1error" class="base-feedback"></p><div id="b1steps" class="base-cells"></div><p id="b1explain" class="base-explain"></p>');
+ host.append(c);
+ const v=$('b1val'),from=$('b1from'),to=$('b1to'),steps=$('b1steps');
+ function paint(){
+  const b=+from.value,t=+to.value,raw=v.value.trim().toUpperCase();
+  steps.replaceChildren();
+  if(!validate(raw,b)||raw.length>12){$('b1answer').textContent='Invalid digits';$('b1error').textContent='Only digits smaller than the input base are allowed (up to 12 digits).';$('b1explain').textContent='';return;}
+  const n=parseInt(raw,b);if(!Number.isSafeInteger(n)){$('b1answer').textContent='Value too large';return;}
+  $('b1error').textContent='';$('b1answer').textContent=raw+' (base '+b+') = '+numerals(n,t)+' (base '+t+')';
+  if(b===10&&t!==10){
+    let x=n,rows=[];if(x===0)rows=[{q:0,r:0,num:0}];
+    while(x>0){const q=Math.floor(x/t),r=x%t;rows.push({num:x,q,r});x=q;}
+    rows.forEach((row,i)=>{const cell=document.createElement('div');cell.className='base-cell';cell.style.animationDelay=(i*70)+'ms';cell.innerHTML='<small>'+row.num+' ÷ '+t+'</small><strong>'+row.q+'</strong><small>r = '+digits[row.r]+'</small>';steps.append(cell)});
+    $('b1explain').textContent='Successive divisions by '+t+': read remainders from last to first (right-to-left in the final number).';
+  }else if(b!==10){
+    [...raw].forEach((digit,i)=>{const pow=raw.length-1-i,cell=document.createElement('div');cell.className='base-cell';cell.innerHTML='<strong>'+digit+'</strong><small>× '+b+'^'+pow+'</small>';steps.append(cell)});
+    $('b1explain').textContent='Polynomial method: '+[...raw].map((d,i)=>digits.indexOf(d)+' × '+b+'^'+(raw.length-1-i)).join(' + ')+' = '+n+' in decimal.'+(t===2||t===8||t===16?' Then represent that value in the requested base.':'');
+  }else $('b1explain').textContent='Both numbers are written in decimal.';
+ }
+ [v,from,to].forEach(el=>el.addEventListener('input',paint));paint();
+ const d=group('Fast conversions: group the bits','<p><b>Binary → hexadecimal:</b> group the bits into sets of 4 from the LSB. <b>Binary → octal:</b> group into sets of 3 from the LSB. Pad zeros on the left if needed.</p><div class="base-controls"><label>Binary input<input id="b1binary" value="1100100110110011" maxlength="24"></label><label>Group size<select id="b1group"><option value="4">4 bits → hexadecimal</option><option value="3">3 bits → octal</option></select></label></div><div id="b1blocks" class="base-cells"></div><div id="b1groupResult" class="base-big"></div>');
+ host.append(d);
+ function groups(){const raw=$('b1binary').value.replace(/[^01]/g,'').slice(0,24),size=+$('b1group').value,padded=raw.padStart(Math.ceil(raw.length/size)*size,'0');$('b1binary').value=raw;const area=$('b1blocks');area.replaceChildren();let result='';for(let i=0;i<padded.length;i+=size){const bit=padded.slice(i,i+size),digit=digits[parseInt(bit,2)];result+=digit;const el=document.createElement('div');el.className='base-cell';el.innerHTML='<strong>'+bit+'</strong><small>→ '+digit+'</small>';area.append(el)}$('b1groupResult').textContent=result||'—';}
+ $('b1binary').oninput=groups;$('b1group').onchange=groups;groups();
+}
+function lesson2(host){
+ const c=group('BCD · Binary-Coded Decimal','<p>Each decimal digit is encoded separately using exactly four binary bits. Values 1010 through 1111 are invalid BCD digit codes. The course example is (829)₁₀ = 1000 0010 1001 (BCD).</p><div class="base-controls"><label>Decimal digits<input id="b2decimal" value="829" maxlength="10"></label></div><div id="b2bcd" class="base-cells"></div><p id="b2bcdNote" class="base-feedback"></p>');
+ host.append(c);
+ function bcd(){const raw=$('b2decimal').value,box=$('b2bcd');box.replaceChildren();if(!/^\d{1,10}$/.test(raw)){$('b2bcdNote').textContent='Enter decimal digits only.';return;}$('b2bcdNote').textContent='';for(const ch of raw){const cell=document.createElement('div');cell.className='base-cell';cell.innerHTML='<small>'+ch+'</small><strong>'+Number(ch).toString(2).padStart(4,'0')+'</strong>';box.append(cell)}}
+ $('b2decimal').oninput=bcd;bcd();
+ const d=group('Gray code · A single bit changes between neighbors','<p><b>Binary → Gray:</b> copy the most significant bit. Every following Gray bit is XOR of adjacent binary bits. <b>Gray → Binary:</b> copy the first bit, then XOR each Gray bit with the previous decoded binary bit.</p><div class="base-controls"><label>Bit sequence<input id="b2bits" value="1011110" maxlength="16"></label><label>Direction<select id="b2dir"><option value="bg">Binary → Gray</option><option value="gb">Gray → Binary</option></select></label></div><div id="b2grayCells" class="base-cells"></div><div id="b2grayResult" class="base-big"></div>');
+ host.append(d);
+ function gray(){const raw=$('b2bits').value.replace(/[^01]/g,'').slice(0,16);$('b2bits').value=raw;let result='';const box=$('b2grayCells');box.replaceChildren();let prev=0;for(let i=0;i<raw.length;i++){const bit=Number(raw[i]);const out=i===0?bit:($('b2dir').value==='bg'?Number(raw[i-1])^bit:prev^bit);result+=out;prev=out;const cell=document.createElement('div');cell.className='base-cell';cell.innerHTML='<small>bit '+(i+1)+'</small><strong>'+out+'</strong>';box.append(cell)}$('b2grayResult').textContent=result||'—';}
+ $('b2bits').oninput=gray;$('b2dir').onchange=gray;gray();
+}
+function lesson3(host){
+ const c=group('Add two binary numbers','<p>Use the four basic sums: 0+0=0, 0+1=1, 1+0=1, 1+1=10. The rightmost column is added first, and a carry can move to the next column.</p><div class="base-controls"><label>Binary A<input id="b3a" value="01011" maxlength="12"></label><label>Binary B<input id="b3b" value="11011" maxlength="12"></label></div><div id="b3sum" class="base-big"></div><div id="b3carry" class="base-cells"></div><p class="base-explain" id="b3explain"></p><button class="course-cta" type="button" id="b3step">Show next column →</button>');
+ host.append(c);
+ let limit=1;
+ function paint(){
+  const a=$('b3a').value.replace(/[^01]/g,'').slice(0,12),b=$('b3b').value.replace(/[^01]/g,'').slice(0,12);$('b3a').value=a;$('b3b').value=b;
+  if(!a||!b){$('b3sum').textContent='Enter two binary numbers';return;}
+  const len=Math.max(a.length,b.length),AA=a.padStart(len,'0'),BB=b.padStart(len,'0');let carry=0,sum='',steps=[];
+  for(let pos=len-1;pos>=0;pos--){const x=Number(AA[pos]),y=Number(BB[pos]),incoming=carry,total=x+y+incoming;carry=Math.floor(total/2);const bit=total%2;sum=bit+sum;steps.push({x,y,incoming,carry,bit});}if(carry)sum='1'+sum;
+  $('b3sum').textContent=AA+' + '+BB+' = '+sum;
+  const box=$('b3carry');box.replaceChildren();steps.slice(0,limit).forEach((s,i)=>{const el=document.createElement('div');el.className='base-cell';el.style.animationDelay=(i*75)+'ms';el.innerHTML='<small>Column '+(i+1)+'</small><strong>'+s.bit+'</strong><small>'+s.x+'+'+s.y+'+'+s.incoming+' → carry '+s.carry+'</small>';box.append(el)});
+  $('b3explain').textContent='Result = '+(parseInt(a,2)+parseInt(b,2))+'₁₀. Click "Show next column" to watch carries propagate from the LSB toward the MSB.';
+  $('b3step').textContent=limit>=len?'Replay columns ↺':'Show next column →';
+  $('b3step').onclick=()=>{limit=limit>=len?1:limit+1;paint()};
+ }
+ ['b3a','b3b'].forEach(id=>$(id).addEventListener('input',()=>{limit=1;paint()}));paint();
+}
+function lesson4(host){
+ const c=group('Choose a signed binary representation','<p>Your slides introduce three methods: <b>signed magnitude</b>, <b>one’s complement</b> and <b>two’s complement</b>. Every example uses a fixed number of bits. In all three methods the leftmost bit indicates negativity.</p><div class="base-controls"><label>Signed integer<input id="b4num" type="number" value="-18" min="-127" max="127"></label><label>Bit width<select id="b4width"><option>8</option><option>12</option><option>16</option></select></label></div><div id="b4results"></div><p id="b4limits" class="base-explain"></p>');
+ host.append(c);
+ function paint(){
+  const width=+$('b4width').value,n=Math.trunc(Number($('b4num').value)||0),max=2**(width-1)-1,min=-max;
+  const box=$('b4results');box.replaceChildren();
+  const mask=2**width-1;
+  const format=x=>(x&mask).toString(2).padStart(width,'0');
+  const vals=[['Sign magnitude',n<0?'1'+Math.abs(n).toString(2).padStart(width-1,'0'):'0'+n.toString(2).padStart(width-1,'0')],["One’s complement",format(n<0?mask-Math.abs(n):n)],["Two’s complement",format(n<0?2**width+n:n)]];
+  if(n<min||n>max){$('b4limits').textContent='Value outside the common ±'+max+' comparison range. Choose a smaller magnitude.';return}
+  vals.forEach(([label,bits])=>{const row=document.createElement('div');row.className='base-step';row.innerHTML='<div class="section-label">'+label+'</div><div class="base-big" style="font-size:clamp(19px,3vw,30px)">'+bits.slice(0,1)+' '+bits.slice(1)+'</div>';box.append(row)});
+  $('b4limits').textContent='Sign magnitude and one’s complement support −'+max+' to +'+max+' with two representations of zero. Two’s complement also includes −'+(max+1)+'; it has one zero. Example: −18 on 8 bits is 11101110₂ in two’s complement.';
+ }
+ $('b4num').oninput=paint;$('b4width').onchange=paint;paint();
+ const d=group('Why two’s complement?','<p>To obtain −b on a fixed width: invert every bit of +b and add 1. Subtraction becomes addition: a − b = a + two’s-complement(b), ignoring the carry out of the chosen width. For n signed bits, the range is −2ⁿ⁻¹ through +2ⁿ⁻¹−1.</p>');host.append(d);
+}
+function lesson5(host){
+ const c=group('Carry and overflow are not the same','<p>An unsigned 8-bit value can store 0…255. A signed two’s-complement 8-bit value can store −128…127. A carry out is not automatically a signed overflow.</p><div class="base-controls"><label>Value A (signed 8-bit)<input id="b5a" type="number" min="-128" max="127" value="100"></label><label>Value B (signed 8-bit)<input id="b5b" type="number" min="-128" max="127" value="60"></label></div><div id="b5sum" class="base-big"></div><div class="base-cells" id="b5cells"></div><p id="b5status" class="base-explain"></p>');
+ host.append(c);
+ function paint(){const a=Math.max(-128,Math.min(127,Math.trunc(Number($('b5a').value)||0))),b=Math.max(-128,Math.min(127,Math.trunc(Number($('b5b').value)||0))),actual=a+b,wrapped=((actual+128)%256+256)%256-128;
+ const bits=n=>(n&255).toString(2).padStart(8,'0');
+ $('b5sum').textContent=a+' + '+b+' = '+actual+' (exact)';
+ const box=$('b5cells');box.replaceChildren();
+ for(const [name,v] of [['A',bits(a)],['B',bits(b)],['Stored',bits(wrapped)]]){const card=document.createElement('div');card.className='base-cell';card.innerHTML='<small>'+name+'</small><strong>'+v+'</strong>';box.append(card)}
+ $('b5status').innerHTML='8-bit signed interpretation: <b>'+wrapped+'</b>. '+(actual<-128||actual>127?'<b style="color:#ffb48f">SIGNED OVERFLOW:</b> the exact sum cannot fit in 8 signed bits.':'<b style="color:#71ffdd">No signed overflow.</b>')+' Unsigned carry out = '+((((a&255)+(b&255))>255)?1:0)+'.';
+ }
+ $('b5a').oninput=paint;$('b5b').oninput=paint;paint();
+ const note=group('Memory capacity · Slide example','<p>511₁₀ requires 9 unsigned bits (111111111₂) and cannot fit in an 8-bit unsigned variable, whose largest value is 255. Arithmetic with fixed-size memory can lose upper bits; in C, overflowing signed integer types has different rules from wrapping unsigned types.</p>');host.append(note);
+}
+function renderQuiz(i){
+ $('basesQuestion').textContent=questions[i][0];$('basesAnswers').replaceChildren();$('basesFeedback').textContent='';
+ questions[i][1].forEach((answer,index)=>{$('basesAnswers').append(choice(answer,false,()=>{$('basesFeedback').textContent=(index===questions[i][2]?'✓ Correct. ':'Not quite. ')+questions[i][3];$('basesFeedback').style.color=index===questions[i][2]?'#77f7df':'#ffd37b'}));});
+}
+function render(i){
+ lesson=i;
+ $('basesTitle').textContent=names[i];$('basesSubtitle').textContent=subtitles[i];$('basesKicker').textContent='CHAPTER 01 / LESSON 0'+(i+1);
+ $('basesLessonTabs').replaceChildren();
+ names.forEach((name,n)=>$('basesLessonTabs').append(choice((n+1)+'. '+name,i===n,()=>window.electronicsBasesNavigate('bases-'+n))));
+ $('basesContent').replaceChildren();
+ [lesson0,lesson1,lesson2,lesson3,lesson4,lesson5][i]($('basesContent'));
+ renderQuiz(i);
+ const completed=window.electronicsBasesProgress?.get()?.[i]||false;
+ $('basesComplete').textContent=completed?'✓ Lesson completed':'✓ Mark lesson complete';$('basesComplete').classList.toggle('done',completed);
+ $('basesPrev').disabled=i===0;
+ $('basesNext').textContent=i===5?'Back to chapter →':'Next lesson →';
+}
+$('basesComplete').onclick=()=>{const p=window.electronicsBasesProgress;if(!p)return;p.set(lesson,!p.get()[lesson]);render(lesson)};
+$('basesPrev').onclick=()=>window.electronicsBasesNavigate('bases-'+Math.max(0,lesson-1));
+$('basesNext').onclick=()=>window.electronicsBasesNavigate(lesson===5?'bases':'bases-'+(lesson+1));
+const cards=$('basesCards');
+names.forEach((name,i)=>{
+ const card=document.createElement('div');card.className='chapter-lesson-card';
+ const badge=document.createElement('div');badge.className='chapter-symbol';badge.textContent=['2','↔','01','+','±','!'][i];
+ const info=document.createElement('div'),title=document.createElement('strong');title.textContent='Lesson 0'+(i+1)+' — '+name;
+ const p=document.createElement('p');p.textContent=subtitles[i];info.append(title,p);
+ const open=choice('Open lesson →',false,()=>window.electronicsBasesNavigate('bases-'+i));open.className='course-cta';
+ card.append(badge,info,open);cards.append(card);
+});
+window.electronicsBasesLesson=render;
 })();
 </script>
 </body>
