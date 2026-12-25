@@ -282,7 +282,7 @@
         <button class="lesson-button" data-diode-lesson="1" type="button"><span class="lesson-dot"></span> I–V characteristic</button>
         <button class="lesson-button" data-diode-lesson="2" type="button"><span class="lesson-dot"></span> Equivalent models</button>
         <button class="lesson-button" data-diode-lesson="3" type="button"><span class="lesson-dot"></span> Rectification & uses</button>
-      </div></div>
+      </div><div class="chapter-heading"><button class="chapter-button" id="opNav" type="button"><span class="side-icon">03</span> Op-Amps</button></div></div>
     </div>
     <button type="button" class="side-add" id="addChapter">＋ Add a chapter</button>
     <div class="sidebar-spacer"></div>
@@ -303,14 +303,43 @@
           <small>Chapter 04 · 4 lessons</small><h2>◈ Sequential Logic</h2><p>Discover how digital circuits remember a bit. Explore the JK flip-flop and the D (data) flip-flop using animated, interactive simulations.</p>
           <button class="course-cta" id="startChapter" type="button">Explore Sequential Logic →</button>
         </div>
-        <div class="course-card"><small>Your progress</small><h2 id="progressNumber">0 of 23</h2><p>Lessons completed</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressLabel">0% complete</small></div>
+        <div class="course-card"><small>Your progress</small><h2 id="progressNumber">0 of 24</h2><p>Lessons completed</p><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressLabel">0% complete</small></div>
       </div>
       <div class="course-card" style="margin-top:19px"><small>Chapter 02 · 5 lessons · Sources: Boolean Algebra Part 1 &amp; Karnaugh Table Part 2</small><h2>∧ Boolean Algebra &amp; Logic Functions</h2><p>Experiment with logic gates, build truth tables, use Boolean identities, construct canonical forms, and simplify with interactive Karnaugh maps.</p><button class="course-cta" id="startBoolean" type="button">Explore Boolean Algebra →</button></div>
       <div class="course-card" style="margin-top:19px"><small>Chapter 03 · 6 interactive lessons · Source: Combinational Systems.pptx</small><h2>⊞ Combinational Systems</h2><p>Explore logic that reacts instantly to inputs: half-adders, full-adders, one-bit comparators, multiplexers, transcoders and seven-segment displays.</p><button class="course-cta" id="startCombi" type="button">Explore Combinational Systems →</button></div>
       <div class="course-card" style="margin-top:19px"><small>Chapter 05 · 4 lessons · Source: Diode.pptx</small><h2>▷ Diode</h2><p>Understand anode and cathode, forward and reverse bias, current–voltage characteristics, equivalent models, half-wave rectification, and applications with live interactive experiments.</p><button class="course-cta" id="startDiode" type="button">Explore Diode →</button></div>
-      <div id="addedOverviewChapters"></div>
+      <div class="course-card" style="margin-top:19px"><small>Analog Electronics · Chapter 03</small><h2>Ideal Operational Amplifiers</h2><p>Change the gain, watch a sine wave clip and switch a comparator between its supply rails.</p><button class="course-cta" id="opStart">Explore Op-Amps →</button></div>
+<div id="addedOverviewChapters"></div>
     </section>
 
+<section class="course-page" id="opView" hidden>
+<div class="lesson-toolbar"><span class="lesson-kicker">ANALOG ELECTRONICS · CHAPTER 03</span><button class="complete-button" id="opDone"></button></div>
+<h1 class="page-title">Ideal Operational Amplifiers</h1>
+<p class="page-subtitle">An op-amp amplifies the difference between two voltages. Can you double a signal, flip it upside down, or make its peaks flat?</p>
+<div class="di-box">
+<h3>Reading the circuit</h3>
+<p>The + and − signs mark the non-inverting and inverting inputs. Neither draws current in the ideal model. The power supply sets the output limits. We use ±10 V for the amplifier experiments.</p>
+<p>Before saturation, Vₛ = A₀(V₊ − V₋). The ideal open-loop gain A₀ approaches infinity. With negative feedback and a finite output in the linear range, this means <b>V₊ = V₋</b>. The inputs have equal voltage even though no wire joins them.</p>
+</div>
+<div class="di-tabs" id="opModes"><button>Non-inverting</button><button>Clipping</button><button>Inverting</button><button>Comparator</button></div>
+<div class="di-box" aria-live="polite"><h3 id="opTitle"></h3>
+<svg viewBox="0 0 360 167" style="display:block;width:100%;max-width:480px;margin:auto;font:14px sans-serif" aria-label="Op-amp circuit" role="img">
+<g stroke="#a6bfdc" stroke-width="2" fill="none"><path d="M145 47L145 151 253 99Z" fill="#203858"/><path d="M145 73H101M145 125H101M253 99H316"/><g id="opFeedback"><path d="M101 73V20H152l5 -6 9 12 9 -12 9 12 9 -12 9 12 5 -6H283V99M101 73H91l-5 -6 -9 12 -9 -12 -9 12 -9 -12 -9 12 -5 -6H31"/><circle cx="101" cy="73" r="3" fill="#48e2cc"/><circle cx="283" cy="99" r="3" fill="#48e2cc"/></g></g>
+<g fill="#e7f5ff"><text x="153" y="78">−</text><text x="153" y="130">+</text><text x="322" y="104" fill="#50eed5">Vₛ</text><text id="opR" x="58" y="53">R₁</text><text id="opR2" x="216" y="39">R₂</text><text id="opMinus" x="28" y="78" text-anchor="end"></text><text id="opPlus" x="96" y="130" text-anchor="end"></text></g></svg>
+<p id="opExplain"></p></div>
+<div class="di-box" id="opAmpLab">
+<h3>Oscilloscope · two cycles</h3>
+<div class="di-tabs" id="opInputs"></div>
+<div style="color:#ffcb78">━ Input Vₑ <span style="color:#50eed5">　━ Output Vₛ</span></div>
+<svg viewBox="0 0 370 190" style="width:100%;background:#0c1930;border-radius:12px;margin-top:12px" role="img" aria-label="Input and output voltages over time">
+<path d="M42 15H362M42 175H362" stroke="#ef8991" stroke-dasharray="4 4"/><path d="M42 95H362M42 15V175M122 15V175M202 15V175M282 15V175M362 15V175" stroke="#37526e"/><g font-size="11" fill="#b9cfe5"><text x="3" y="19">+10 V</text><text x="14" y="99">0 V</text><text x="3" y="179">−10 V</text></g>
+<g stroke-width="2.4" fill="none"><path id="opOut" stroke="#50eed5"/><path id="opIn" stroke="#ffcb78" stroke-dasharray="5 2"/></g></svg>
+<p id="opResult" aria-live="polite"></p></div>
+<div class="di-box" id="opCompare" hidden><h3>Single supply · 0 to 5 V</h3><div class="di-tabs"><button id="opSwap">Swap inputs ⇄</button></div><p id="opLevel" aria-live="polite"></p></div>
+<div class="di-box"><h3>Check your understanding</h3>With R₁ = 220 Ω and R₂ = 1.1 kΩ, what is the largest input peak a non-inverting amplifier can accept before clipping at ±10 V?
+<div class="di-tabs" id="opQuiz"><button>1.67 V</button><button>2 V</button><button>10 V</button></div><div id="opAnswer" role="status"></div></div>
+<p class="di-muted">Based on Ameni Mersani’s Ideal Operational Amplifiers course · Op Amp-2026-VF.pptx</p>
+</section>
 <section class="course-page base-shell" id="basesChapterView" hidden>
  <p class="intro-kicker">Chapter 01 · Digital number systems</p>
  <h1 class="page-title">Conversion Between Bases <span style="color:#4ae9d4">&amp; Number Representation</span></h1>
@@ -706,13 +735,13 @@
   const storageKey='electronics_academy_v1';
   const fallback={completed:false,dCompleted:false,diodeCompleted:[false,false,false,false],basesCompleted:[false,false,false,false,false,false],booleanCompleted:[false,false,false,false,false],combiCompleted:[false,false,false,false,false,false],chapters:[]};
   let state=fallback;
-  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object')state={completed:!!saved.completed,dCompleted:!!saved.dCompleted,diodeCompleted:Array.isArray(saved.diodeCompleted)?[0,1,2,3].map(i=>!!saved.diodeCompleted[i]):[false,false,false,false],basesCompleted:Array.isArray(saved.basesCompleted)?[0,1,2,3,4,5].map(i=>!!saved.basesCompleted[i]):[false,false,false,false,false,false],booleanCompleted:Array.isArray(saved.booleanCompleted)?[0,1,2,3,4].map(i=>!!saved.booleanCompleted[i]):[false,false,false,false,false],combiCompleted:Array.isArray(saved.combiCompleted)?[0,1,2,3,4,5].map(i=>!!saved.combiCompleted[i]):[false,false,false,false,false,false],chapters:Array.isArray(saved.chapters)?saved.chapters.filter(c=>c&&typeof c.title==='string').slice(0,40):[]};}catch(e){}
+  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && typeof saved==='object')state={opDone:!!saved.opDone,completed:!!saved.completed,dCompleted:!!saved.dCompleted,diodeCompleted:Array.isArray(saved.diodeCompleted)?[0,1,2,3].map(i=>!!saved.diodeCompleted[i]):[false,false,false,false],basesCompleted:Array.isArray(saved.basesCompleted)?[0,1,2,3,4,5].map(i=>!!saved.basesCompleted[i]):[false,false,false,false,false,false],booleanCompleted:Array.isArray(saved.booleanCompleted)?[0,1,2,3,4].map(i=>!!saved.booleanCompleted[i]):[false,false,false,false,false],combiCompleted:Array.isArray(saved.combiCompleted)?[0,1,2,3,4,5].map(i=>!!saved.combiCompleted[i]):[false,false,false,false,false,false],chapters:Array.isArray(saved.chapters)?saved.chapters.filter(c=>c&&typeof c.title==='string').slice(0,40):[]};}catch(e){}
   const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}};
   const clean=s=>String(s||'').trim().slice(0,65);
-  const views=['overviewView','chapterView','customChapterView','jkLessonView','dLessonView','diodeChapterView','diodeLessonView','basesChapterView','basesLessonView','booleanChapterView','booleanLessonView','combiChapterView','combiLessonView','counterView','registerView'];
+  const views=['opView','overviewView','chapterView','customChapterView','jkLessonView','dLessonView','diodeChapterView','diodeLessonView','basesChapterView','basesLessonView','booleanChapterView','booleanLessonView','combiChapterView','combiLessonView','counterView','registerView'];
   let selected='jk';
   const closeMenu=()=>{$('courseSidebar').classList.remove('open')};
-  const progress=()=>{const n=Number(state.completed)+Number(state.dCompleted)+state.diodeCompleted.filter(Boolean).length+state.basesCompleted.filter(Boolean).length+state.booleanCompleted.filter(Boolean).length+state.combiCompleted.filter(Boolean).length,pct=Math.round(n/23*100);$('progressNumber').textContent=n+' of 23';$('progressFill').style.width=pct+'%';$('progressLabel').textContent=pct+'% complete';$('completeLesson').textContent=state.completed?'✓ Lesson completed':'✓ Mark lesson complete';$('completeLesson').classList.toggle('done',state.completed);$('dCompleteLesson').textContent=state.dCompleted?'✓ Lesson completed':'✓ Mark lesson complete';$('dCompleteLesson').classList.toggle('done',state.dCompleted) };
+  const progress=()=>{const n=Number(!!state.opDone)+Number(state.completed)+Number(state.dCompleted)+state.diodeCompleted.filter(Boolean).length+state.basesCompleted.filter(Boolean).length+state.booleanCompleted.filter(Boolean).length+state.combiCompleted.filter(Boolean).length,pct=Math.round(n/24*100);$('progressNumber').textContent=n+' of 24';$('progressFill').style.width=pct+'%';$('progressLabel').textContent=pct+'% complete';$('completeLesson').textContent=state.completed?'✓ Lesson completed':'✓ Mark lesson complete';$('completeLesson').classList.toggle('done',state.completed);$('dCompleteLesson').textContent=state.dCompleted?'✓ Lesson completed':'✓ Mark lesson complete';$('dCompleteLesson').classList.toggle('done',state.dCompleted) };
   const crumbs=(parts)=>{
     const b=$('breadcrumbs');b.replaceChildren();
     const make=(text,route)=>{const node=document.createElement(route?'a':'b');node.textContent=text;if(route){node.href='#'+route;node.addEventListener('click',e=>{e.preventDefault();show(route)})}return node};
@@ -720,7 +749,7 @@
     for(let i=0;i<parts.length;i++){const sp=document.createElement('span');sp.className='crumb-separator';sp.textContent='/';b.append(sp);b.append(make(parts[i][0],parts[i][1]));}
   };
   function show(route){
-    let actual=route||'jk';if(actual!=='overview'&&actual!=='flipflops'&&actual!=='sequential'&&actual!=='counter'&&actual!=='register'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&actual!=='bases'&&actual!=='boolean'&&actual!=='combi'&&!/^combi-[0-5]$/.test(actual)&&!/^boolean-[0-4]$/.test(actual)&&!/^bases-[0-5]$/.test(actual)&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
+    let actual=route||'jk';if(actual!=='opamp'&&actual!=='overview'&&actual!=='flipflops'&&actual!=='sequential'&&actual!=='counter'&&actual!=='register'&&actual!=='jk'&&actual!=='d'&&actual!=='diode'&&actual!=='bases'&&actual!=='boolean'&&actual!=='combi'&&!/^combi-[0-5]$/.test(actual)&&!/^boolean-[0-4]$/.test(actual)&&!/^bases-[0-5]$/.test(actual)&&!/^diode-[0-3]$/.test(actual)&&!actual.startsWith('custom-')) actual='jk';
     if(actual==='flipflops')actual='sequential';
     if(actual.startsWith('custom-')&&!state.chapters.some(c=>c.id===actual.slice(7)))actual='overview';
     selected=actual;
@@ -738,7 +767,9 @@
     document.querySelectorAll('[data-bases-lesson]').forEach(b=>b.classList.toggle('active',actual==='bases-'+b.dataset.basesLesson));
     document.querySelectorAll('[data-diode-lesson]').forEach(b=>b.classList.toggle('active',actual==='diode-'+b.dataset.diodeLesson));
     document.querySelectorAll('[data-custom-id]').forEach(n=>n.classList.toggle('active',actual==='custom-'+n.dataset.customId));
-    if(actual==='overview'){$('overviewView').hidden=false;crumbs([]);}
+    $('opNav').classList.toggle('active',actual==='opamp');
+    if(actual==='opamp'){$('opView').hidden=false;crumbs([['Analog Electronics','overview'],['Op-Amps',null]]);}
+    else if(actual==='overview'){$('overviewView').hidden=false;crumbs([]);}
     else if(actual==='bases'){$('basesChapterView').hidden=false;crumbs([['Conversion Between Bases',null]]);}
     else if(actual==='boolean'){$('booleanChapterView').hidden=false;crumbs([['Boolean Algebra',null]]);}
     else if(actual==='combi'){$('combiChapterView').hidden=false;crumbs([['Combinational Systems',null]]);}
@@ -788,6 +819,54 @@
   };
   $('jkLessonNav').onclick=()=>show('jk');
   $('dLessonNav').onclick=()=>show('d');$('counterNav').onclick=()=>show('counter');$('registerNav').onclick=()=>show('register');
+  $('opNav').onclick=$('opStart').onclick=()=>show('opamp');
+  function opCompletion(){
+    $('opDone').textContent=state.opDone?'✓ Lesson completed':'✓ Mark lesson complete';
+    $('opDone').classList.toggle('done',state.opDone);
+  }
+  $('opDone').onclick=()=>{state.opDone=!state.opDone;save();progress();opCompletion()};
+  opCompletion();
+  (()=>{
+    const fields=['Input peak (V)','R₁ (Ω)','R₂ (Ω)'].map((name,i)=>{
+      const label=document.createElement('label');
+      label.style='display:grid;gap:6px;flex:1;min-width:125px;color:#c6daef;font-size:14px';
+      label.innerHTML=name+'<output></output><input type="range" style="width:100%;accent-color:#50eed5" min="'+(i?10:0)+'" max="'+[5,1000,2000][i]+'" step="'+(i?10:0.1)+'">';
+      $('opInputs').append(label);
+      const input=label.lastChild;input.oninput=draw;return input;
+    });
+    let mode=0,swap=false;
+    function draw(){
+      const [v,a,b]=fields.map(f=>{f.previousElementSibling.value=f.value;return +f.value});
+      const inv=mode===2, cmp=mode===3;
+      $('opFeedback').style.display=cmp?'none':'';
+      $('opR').textContent=cmp?'':'R₁';$('opR2').textContent=cmp?'':'R₂';
+      $('opMinus').setAttribute('x',cmp?96:28);
+      $('opMinus').textContent=cmp?(swap?'2 V':'0 V'):inv?'Vₑ':'0 V';
+      $('opPlus').textContent=cmp?(swap?'0 V':'2 V'):inv?'0 V':'Vₑ';
+      $('opAmpLab').hidden=cmp;$('opCompare').hidden=!cmp;
+      if(cmp){
+        $('opTitle').textContent='Comparator · no feedback';
+        $('opExplain').textContent='Without feedback, compare the inputs directly. If V₊ exceeds V₋ the output goes high. If V₊ is lower it goes low. Here the lower rail is ground.';
+        $('opLevel').textContent=swap?'0 V < 2 V → Vₛ = 0 V (low)':'2 V > 0 V → Vₛ = 5 V (high)';return;
+      }
+      const g=inv?-b/a:1+b/a,p=Math.abs(g*v);
+      $('opTitle').textContent=(inv?'G = −R₂ / R₁':'G = 1 + R₂ / R₁')+' = '+g.toFixed(2);
+      $('opExplain').textContent=inv?'The + input is grounded. In linear operation V₋ is therefore a virtual ground. The same current flows through both resistors, so Vₑ/R₁ = −Vₛ/R₂. The output reverses sign.':'R₂ returns the output to the − input. By Millman’s theorem, V₋ = (0/R₁ + Vₛ/R₂)/(1/R₁ + 1/R₂). Set V₋ = Vₑ in the linear range and solve for Vₛ. The output stays in phase.';
+      for(const [id,k] of [['opIn',1],['opOut',g]]){
+        $(''+id).setAttribute('d',Array.from({length:641},(_,i)=>(i?'L':'M')+(42+i/2)+' '+(95-8*Math.max(-10,Math.min(10,v*k*Math.sin(i*Math.PI/160)))).toFixed(2)).join(''));
+      }
+      $('opResult').textContent='Vₛ at the positive input peak: '+g.toFixed(2)+' × '+v+' ≈ '+(g*v).toFixed(2)+' V before limiting. '+(p>10?'Clipping at ±10 V flattens both peaks. Reduce the input or R₂ to recover the sine wave.':'The output stays within the rails. Peak magnitude: '+p.toFixed(2)+' V.');
+    }
+    const modes=[...$('opModes').children];
+    modes.forEach((btn,i)=>btn.onclick=()=>{
+      mode=i;swap=false;
+      modes.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)});
+      fields.forEach((f,j)=>f.value=[[2,220,560],[2,220,1100],[2,200,400],[2,220,560]][i][j]);draw();
+    });
+    $('opSwap').onclick=()=>{swap=!swap;draw()};
+    [...$('opQuiz').children].forEach((btn,i)=>btn.onclick=()=>$('opAnswer').textContent=['Correct. G = 1 + 1100/220 = 6, so the limit is 10/6 ≈ 1.67 V.','At 2 V the circuit would need 12 V. Divide the supply limit by the gain.','10 V is the output limit. What input gives that output at a gain of 6?'][i]);
+    modes[0].click();
+  })();
   $('diodeChapterNav').onclick=()=>show('diode');
   $('basesChapterNav').onclick=()=>show('bases');
   $('booleanChapterNav').onclick=()=>show('boolean');
